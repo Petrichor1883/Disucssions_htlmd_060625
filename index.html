@@ -394,6 +394,13 @@ button.poignee{padding:0}button.poignee::before{content:"";position:absolute;ins
 @media(max-height:700px){.apercu{height:176px}.ap.devant{transform:translate(-50%,-50%) scale(.58) rotate(-2deg)}}
 /* Ce soir, une fois fait : les aimants gagnés */
 .finie{flex:none;display:flex;align-items:center;gap:16px;margin:0 0 14px;font-size:20px;line-height:26px}.finie svg{flex:none;width:78px;height:78px;overflow:visible;filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)}.finie b{min-width:0;overflow-wrap:anywhere}
+/* Notifications : un interrupteur par genre */
+#notifs:not(:empty){margin-bottom:6px}
+.interr{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:8px 0;text-align:left;border-bottom:2px solid var(--trait)}.interr span{flex:1;font-size:16px;line-height:21px;font-weight:500}.interr b{display:block;font-size:18px;line-height:24px;font-weight:700}
+.interr i{flex:none;position:relative;width:56px;height:34px;border-radius:17px;border:2.5px solid var(--encre);transition:background-color .18s}.interr i::after{content:'';position:absolute;left:3px;top:3px;width:23px;height:23px;border-radius:50%;background:var(--encre);transition:transform .22s cubic-bezier(.16,1,.3,1),background-color .18s}
+.interr[aria-checked=true] i{background:var(--encre)}.interr[aria-checked=true] i::after{transform:translateX(22px);background:var(--sol)}.interr:active i::after{scale:1.12}
+#notifs>.lien{margin-top:4px}#notifs .plein{background:var(--encre);color:var(--sol)}
+@media(prefers-reduced-motion:reduce){.interr i,.interr i::after{transition:none}}
 /* la première visite : le parchemin pousse l'écran vers le bas, il ne cache donc rien */
 #app{--hautV:max(env(safe-area-inset-top,0px),8px)}
 #app.visite{--haut:calc(var(--hautV) + var(--hp,262px))!important}
@@ -602,19 +609,19 @@ const Partage = ({ lire, ecrire, local, recu, dire = () => {}, socle = [], enAtt
 };
 
 /* combien de sujets la base contenait à la dernière lecture */
-let lus = 0;
+let lus = 0, lusIds = new Set();
 const partage = Partage({
-  lire: async () => { const { data, error } = await db.from('Liste').select().eq('id', 1).maybeSingle(); if (error || !Array.isArray(data?.data)) throw 0; if (data.subtitle !== undefined) sous = data.subtitle; secours(data.data); lus = data.data.length; return data.data.map(propre); },
-  ecrire: async (liste) => { if (!Array.isArray(liste) || (lus > 1 && !liste.length) || (lus >= 8 && liste.length < lus / 2)) throw 0; const { error } = await db.from('Liste').upsert({ id: 1, data: liste, ...(sous === null ? {} : { subtitle: sous }) }); if (error) throw 0; },
+  lire: async () => { const { data, error } = await db.from('Liste').select().eq('id', 1).maybeSingle(); if (error || !Array.isArray(data?.data)) throw 0; if (data.subtitle !== undefined) sous = data.subtitle; secours(data.data); lus = data.data.length; lusIds = new Set(data.data.map((s) => s.id)); return data.data.map(propre); },
+  ecrire: async (liste) => { if (!Array.isArray(liste) || (lus > 1 && !liste.length) || (lus >= 8 && liste.length < lus / 2)) throw 0; const { error } = await db.from('Liste').upsert({ id: 1, data: liste, ...(sous === null ? {} : { subtitle: sous }) }); if (error) throw 0; notifs.ajouts(liste.filter((s) => !lusIds.has(s.id) && s.par === regl.moi && !s.done && Date.now() - s.id < 864e5)); },
   local: () => ESSAI?.sujets ?? sujets, recu: (liste) => { if (ESSAI) ESSAI.sujets = liste; else accueille(liste); },
   dire: (e, change) => { etat = e; majEtat(); if (e === 'panne' && change) mot({ mot: 'Pas de réseau, ça partira tout seul' }); if (e === 'ok') { garderIci(); if (change) mot({ mot: 'C’est envoyé' }); } },
   socle: COPIE?.socle ?? [], enAttente: !!COPIE?.attend,
 });
 const garderIci = () => { range('liste-copie', { sujets, socle: partage.socle(), attend: partage.enAttente() }); range('liste-reglages', regl); range('liste-neuf', neuf); };
 const garder = (tarde) => { if (tarde !== 'ici' && !ESSAI) partage.modifie(tarde ? 700 : 30); garderIci(); };
-const charger = async () => { const vide = !sujets.length; ensemble.passe(); await partage.charger(); if (vide && !anime && !tape()) dessine(true); };
+const charger = async () => { const vide = !sujets.length; ensemble.passe(); quatre.passe(); await partage.charger(); if (vide && !anime && !tape()) dessine(true); };
 const ecouter = () => { try { canal?.unsubscribe(); canal = db.channel('l-' + Date.now()).on('postgres_changes', { event: '*', schema: 'public', table: 'Liste' }, (p) => { partage.charger(); ensemble.signal(p); }).subscribe(); } catch {} };
-const ouvrirListe = async () => { cnx = null; dessine(); await charger(); ecouter(); lienGarde2(); };
+const ouvrirListe = async () => { cnx = null; dessine(); await charger(); ecouter(); lienGarde2(); notifs.veille(); };
 addEventListener('online', () => db && !cnx && charger());
 for (const k of ['visibilitychange', 'pagehide']) addEventListener(k, () => { if (!brouillon || (k !== 'pagehide' && !document.hidden)) return; posePhrase(); if (brouillon.text.trim() || brouillon.notes.trim() || brouillon.q.length) range('liste-brouillon', brouillon); }, true);
 document.addEventListener('visibilitychange', () => { if (!db || cnx) return; if (document.hidden) { if (partage.enAttente()) partage.envoyer(); } else { charger(); if (canal?.state !== 'joined') ecouter(); } });
@@ -1562,6 +1569,47 @@ for (const k of ['pointerup', 'pointercancel']) app.addEventListener(k, () => { 
 new MutationObserver(() => { installe(); place2(); }).observe(scene, { childList: true, subtree: true });
 new MutationObserver((l) => { if (l.some((m) => [...m.addedNodes, ...m.removedNodes].some((n) => n.classList?.contains('notif') || n.classList?.contains('faux')))) place2(); }).observe(app, { childList: true });
 
+/* ---------- Me prévenir : les notifications de ce téléphone, genre par genre ----------
+   Chaque téléphone choisit ce qu'il reçoit. Rien ne se demande tout seul : il faut toucher « Activer » (l'iPhone l'exige aussi).
+   Celui qui envoie appelle COURRIER ; le vrai est dans poste.js, celui de l'essai juste en dessous. */
+const GENRES_N = { deux: ['Bisous et câlins', 'Coucous, fleurs et photos aussi'], prop: ['Propositions', 'Une soirée proposée, et la réponse'], ajout: ['Ajouts dans la liste', 'Quand un nouveau sujet arrive'] };
+const notifs = (() => {
+  const sait = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window, JOUR = 864e5;
+  let etat = 'attend', cle = null, vuA = 0, occupe = false, minuterie, guet;
+  const R = () => ({ tel: '', oui: 0, dits: [], file: [], ...range('liste-notifs'), v: { deux: 1, prop: 1, ajout: 1, ...range('liste-notifs')?.v } }), note = (o) => range('liste-notifs', { ...R(), ...o });
+  const octets = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0)), lettres = (b) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const fiche = (s) => ({ id: R().tel, qui: enBas(), s: { e: s.endpoint, p: lettres(s.getKey('p256dh')), a: lettres(s.getKey('auth')) }, v: R().v });
+  const abonne = async () => { const reg = await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready; let s = await reg.pushManager.getSubscription(); const k = s?.options?.applicationServerKey; if (s && k && lettres(k) !== cle) { await s.unsubscribe(); s = null; } return s ?? reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: octets(cle) }); };
+  const peint = () => { const e = $('#notifs'); if (e) e.innerHTML = corps(); };
+  /* tant que le facteur ne répond pas, le bloc ne se montre pas : jamais un bouton qui ne marcherait pas */
+  const regarde = async () => { if (occupe || !$('#notifs')) return; vuA = Date.now(); cle = await COURRIER.cle(); etat = !cle ? 'absent' : !sait ? 'icone' : Notification.permission === 'denied' ? 'bloque' : R().oui && Notification.permission === 'granted' ? 'oui' : 'non'; peint(); };
+  const corps = () => { if (etat === 'attend' || etat === 'absent') { clearTimeout(guet); guet = setTimeout(regarde, vuA ? Math.max(0, vuA + 8000 - Date.now()) : 0); return ''; } const p = (t) => `<p class="petit">${t}</p>`;
+    return '<h3>Notifications</h3>' + (etat === 'icone' ? p('Pour en recevoir, ouvre l’appli depuis son icône, sur l’écran d’accueil. Dans Safari, l’iPhone ne le permet pas.') : etat === 'bloque' ? p('L’iPhone les bloque. Pour les remettre : Réglages de l’iPhone, Notifications, puis le nom de l’appli.')
+      : etat === 'non' ? `${p(`Ton téléphone te prévient quand ${GENS[autreQue(enBas())][0]} fait quelque chose, même appli fermée.`)}<button type="button" class="envie plein" data-a="notifoui" style="--p:var(--encre);width:100%">Activer les notifications</button>`
+      : Object.entries(GENRES_N).map(([k, [n, t]]) => `<button type="button" class="interr" role="switch" data-previens="${k}" aria-checked="${!!R().v[k]}"><span><b>${n}</b>${t}</span><i></i></button>`).join('') + COURRIER.exemple()); };
+  const active = async () => { if (occupe) return; if (typeof ESSAI !== 'undefined' && ESSAI) return mot({ mot: 'Quitte d’abord le test' }); occupe = true;
+    try { const p = await Notification.requestPermission(); if (p !== 'granted') { etat = p === 'denied' ? 'bloque' : 'non'; return; }
+      const s = await abonne(); note({ oui: 1, tel: R().tel || Date.now().toString(36) + Math.random().toString(36).slice(2, 8) }); await COURRIER.inscrit(fiche(s)); etat = 'oui'; poste({ quoi: 'essai', tel: R().tel, titre: 'C’est bon', texte: 'Les notifications arrivent sur ce téléphone.' });
+    } catch { note({ oui: 0 }); etat = 'non'; mot({ mot: 'Ça n’a pas marché. Réessaie dans un instant.' }); } finally { occupe = false; peint(); } };
+  /* à chaque ouverture : l'inscription est-elle toujours bonne ? L'iPhone peut en changer sans rien dire */
+  const veille = async () => { videAjouts(); if (!R().oui || !sait) return; if (Notification.permission !== 'granted') { COURRIER.retire(R().tel); return note({ oui: 0 }); } cle ??= await COURRIER.cle(); if (cle) try { await COURRIER.inscrit(fiche(await abonne())); } catch {} };
+  const bascule = (k) => { const v = { ...R().v }; v[k] = v[k] ? 0 : 1; note({ v }); peint(); clearTimeout(minuterie); minuterie = setTimeout(veille, 500); };
+  const part = async () => { if (!R().oui) return; try { await COURRIER.retire(R().tel); await (await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription())?.unsubscribe(); } catch {} note({ oui: 0 }); etat = 'attend'; };
+  /* ---- ce que l'autre recevra : une fois par chose, et seulement si ça vient d'arriver ---- */
+  const poste = async (o, n = 0) => { try { await COURRIER.envoie(o); } catch (e) { if (n < 2 && e !== 404 && e !== 503) setTimeout(() => poste(o, n + 1), 15000 * (n + 1)); } };
+  const previens = (quoi, id, titre, texte) => { const d = R().dits; if (d.includes(id)) return; note({ dits: [...d, id].slice(-200) }); poste({ quoi, de: enBas(), titre: `${GENS[enBas()][0]} ${titre}`, texte: texte ?? '' }); };
+  /* plusieurs ajouts à la suite ne font qu'une notification : on attend vingt secondes de calme, ou que l'appli se ferme */
+  let calme2; const ajouts = (l) => { const d = R(), neufs = l.filter((s) => !d.dits.includes('s' + s.id) && !d.file.includes(s.id)); if (!neufs.length) return; note({ file: [...d.file, ...neufs.map((s) => s.id)] }); clearTimeout(calme2); if (document.hidden) videAjouts(); else calme2 = setTimeout(videAjouts, 20000); };
+  const videAjouts = () => { clearTimeout(calme2); const d = R(); if (!d.file.length) return; const l = d.file.filter((id) => Date.now() - id < JOUR).map(sujetDe).filter(Boolean); note({ file: [], dits: [...d.dits, ...d.file.map((id) => 's' + id)].slice(-200) }); if (!l.length) return;
+    const t = l.map((s) => s.text); previens('ajout', 'l' + l.map((s) => s.id).join('-'), l.length > 1 ? `a ajouté ${l.length} sujets` : `a ajouté un sujet dans ${LISTES[l[0].cat][0]}`, t.length > 1 ? `${t.slice(0, -1).join(', ')} et ${t.at(-1)}` : t[0]); };
+  addEventListener('visibilitychange', () => { if (document.hidden) videAjouts(); });
+  return { bloc: () => `<div id="notifs">${corps()}</div>`, active, bascule, veille, part, previens, ajouts, poste, tel: () => R().tel };
+})();
+/* chacun habille son loup : le changement part vers l'autre téléphone */
+const loupChange = (k) => { regl['mLoup' + k] = Date.now(); COURRIER.loups(700); };
+
+
+
 /* ---------- Réglages : des onglets, et au-dessus de chaque réglage le vrai papier, le vrai loup, le vrai frigo ou le vrai décor, qui change en même temps. ---------- */
 let volet = 'papiers', devantAp = 'films';
 /* un papier d'exemple par liste : un vrai sujet s'il y en a un, sinon la phrase d'invite */
@@ -1577,11 +1625,11 @@ const APERCU = {
     const d = DECORS[k], t0 = table; table = { tour: 'G', note: 1, id: 0 }; const f = d.fond(); table = t0; return `<div class="apercu apdecor" inert><div class="scene s-${k}" style="--mur:${d.mur};--plancher:${d.plancher};--ciel0:transparent"><div class="decor">${f}<i></i></div></div></div>`; } };
 const CORPS_V = {
   papiers: () => `<div class="rangs"><div class="rang"><b>Fond</b><div class="teintes">${FONDS.map(([n, c], i) => ROND_T('fond', i, n, c, regl.fond === i)).join('')}</div></div>${Object.keys(LISTES).map((k) => `<div class="rang"><b>${LISTES[k][0]}</b><div class="teintes">${TEINTES[k].map((x, i) => ROND_T(k, i, `${LISTES[k][0]} : ${x[0]}`, teinteVue(k, x), regl[k] === i)).join('')}</div></div>`).join('')}</div>`,
-  loups: () => `<div class="puces ligne1" role="group" aria-label="Saison">${SAISONS.map(([k, n]) => `<button type="button" data-saison="${k}" aria-pressed="${regl.saison === k}">${n}</button>`).join('')}</div>${['G', 'I'].map((k) => `<div class="unloup"><h3>${GENS[k][0]}</h3><div class="teintes">${PELAGES.map(([n, c], i) => ROND_T('poil' + k, i, `${GENS[k][0]} : ${n}`, c ? c[0] : 'conic-gradient(#F4F6FB 25%,#A9C6D6 0 50%,#F0C46A 0 75%,#DE6F33 0)', (regl['poil' + k] ?? 0) === i)).join('')}</div><div class="parures">${PARURES.map(([n], i) => `<button type="button" data-regle="pare${k}" data-v="${i}" aria-label="${GENS[k][0]}, accessoire : ${n}" aria-pressed="${(regl['pare' + k] ?? 0) === i}">${ICONE_PARURE(i, k)}</button>`).join('')}</div></div>`).join('')}`,
+  loups: () => `<div class="puces ligne1" role="group" aria-label="Saison">${SAISONS.map(([k, n]) => `<button type="button" data-saison="${k}" aria-pressed="${regl.saison === k}">${n}</button>`).join('')}</div>${[enBas()].map((k) => `<div class="unloup"><h3>Ton loup</h3><div class="teintes">${PELAGES.map(([n, c], i) => ROND_T('poil' + k, i, `${GENS[k][0]} : ${n}`, c ? c[0] : 'conic-gradient(#F4F6FB 25%,#A9C6D6 0 50%,#F0C46A 0 75%,#DE6F33 0)', (regl['poil' + k] ?? 0) === i)).join('')}</div><div class="parures">${PARURES.map(([n], i) => `<button type="button" data-regle="pare${k}" data-v="${i}" aria-label="${GENS[k][0]}, accessoire : ${n}" aria-pressed="${(regl['pare' + k] ?? 0) === i}">${ICONE_PARURE(i, k)}</button>`).join('')}</div></div>`).join('')}<p class="petit" style="margin-top:18px">${GENS[autreQue(enBas())][0]} habille le sien sur son téléphone. Chacun voit le loup de l’autre changer.</p>`,
   frigo: () => `<div class="teintes large">${FRIGOS.map(([n, c], i) => ROND_T('frigo', i, 'Frigo ' + n, c, (regl.frigo ?? 0) === i)).join('')}</div>${faits().length ? `<button type="button" class="envie" data-a="bilan" style="--p:var(--encre);width:100%;margin-top:14px">Votre bilan ${bilan().an}</button>` : ''}`,
   boite: () => vitres(),
   partage: () => blocPartage(),
-  tel: () => `<h3>Il est à</h3><div class="duo">${Object.entries(GENS).map(([k, [n, c]]) => `<button type="button" class="envie" data-moi="${k}" aria-pressed="${regl.moi === k}" style="--p:${c}">${n}</button>`).join('')}</div><button type="button" class="envie" data-a="visite" style="--p:var(--encre);width:100%;margin-top:12px">Revoir la visite de Brushbuddy</button><h3>Nom de la liste</h3><input class="boite" id="nom" maxlength="26" aria-label="Nom de la liste" autocomplete="off" value="${h(regl.titre)}"><p class="petit" style="margin-top:14px"><span id="sync">${SYNC()}</span> Les réglages restent sur ce téléphone.</p><button type="button" class="lien" data-a="sortir">Se déconnecter</button>${blocEssai()}` };
+  tel: () => `<h3>Il est à</h3><div class="duo">${Object.entries(GENS).map(([k, [n, c]]) => `<button type="button" class="envie" data-moi="${k}" aria-pressed="${regl.moi === k}" style="--p:${c}">${n}</button>`).join('')}</div>${notifs.bloc()}<button type="button" class="envie" data-a="visite" style="--p:var(--encre);width:100%;margin-top:12px">Revoir la visite de Brushbuddy</button><h3>Nom de la liste</h3><input class="boite" id="nom" maxlength="26" aria-label="Nom de la liste" autocomplete="off" value="${h(regl.titre)}"><p class="petit" style="margin-top:14px"><span id="sync">${SYNC()}</span> Les réglages restent sur ce téléphone, sauf ton loup.</p><button type="button" class="lien" data-a="sortir">Se déconnecter</button>${blocEssai()}` };
 const vueReglages = () => `<section class="ecran">${tete(`<div class="ligne"><h1>Réglages</h1></div><div class="onglets">${ONGLETS_R.map(([k, n]) => `<button type="button" data-volet="${k}" aria-pressed="${volet === k}" style="--c:var(--encre)">${n}<i></i></button>`).join('')}</div>`)}${APERCU[volet]?.() ?? ''}<div class="defile volet">${CORPS_V[volet]()}</div></section>`;
 const ouvreVolet = (k) => { if (volet === k) return; const x = $('.onglets')?.scrollLeft ?? 0; volet = k; dessine(); $('.defile').scrollTop = 0; $('.onglets').scrollLeft = x; $('.onglets [aria-pressed=true]')?.scrollIntoView({ inline: 'nearest', block: 'nearest' }); if (calme()) return; for (const q of ['.apercu', '.volet']) { const e = $(q); if (e) joue(e, [{ transform: 'translateY(10px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 220, easing: DOUX, fill: 'none' }); } };
 /* le papier dont on change la couleur passe devant */
@@ -1620,21 +1668,49 @@ const ensemble = (() => {
   const passe = async () => {
     if (!db || cnx || ESSAI) return; if (occupe) { encore = true; return; } occupe = true; clearTimeout(attente);
     try { const l = await ligne(LIGNE), eux = { att: l?.att ?? [], sup: l?.sup ?? [], prop: l?.prop ?? null }; recoit(reunit(eux)); await album();
-      const t = reunit(eux); if (stable(t) !== stable({ genre: GENRE, att: eux.att.map(net), sup: eux.sup, prop: netP(eux.prop) })) { await ecrit(LIGNE, t); verifie(); }
+      const t = reunit(eux); if (stable(t) !== stable({ genre: GENRE, att: eux.att.map(net), sup: eux.sup, prop: netP(eux.prop) })) { await ecrit(LIGNE, t); verifie(); annonce2(eux, t); }
       if (enPanne && enPlus) mot({ mot: 'C’est envoyé' }); enPanne = enPlus = false;
     } catch { enPanne = true; attente = setTimeout(passe, RELANCE); }
     occupe = false; if (encore) { encore = false; passe(); } };
   const bientot = () => { clearTimeout(attente); attente = setTimeout(passe, 30); };
   /* avant un test : on laisse finir l'envoi en cours, puis plus rien ne part */
   const pause = async () => { const t0 = Date.now(); while ((occupe || partage.enAttente()) && Date.now() - t0 < 4000) await new Promise((r) => setTimeout(r, 50)); return !occupe; };
-  return { passe, pause, attentions: () => { const la = new Set(attentions.map((a) => a.id)); connus.forEach((id) => { if (!la.has(id)) m.sup.push(id); }); connus = la; range('liste-attentions', attentions); range2b(); bientot(); },
+  return { passe, pause, ligne, ecrit, montre: () => { aVoir = true; montre2(); }, attentions: () => { const la = new Set(attentions.map((a) => a.id)); connus.forEach((id) => { if (!la.has(id)) m.sup.push(id); }); connus = la; range('liste-attentions', attentions); range2b(); bientot(); },
     prop: () => { if (prop) { if (dernier2 && prop.id !== dernier2.id && prop.id <= dernier2.id) prop.id = dernier2.id + 1; if (prop.id !== dernier2?.id || JSON.stringify([prop.ids, prop.tenus, prop.rep]) !== dernier2.j) prop.m = Date.now(); } noteP(); range('liste-proposition', prop); bientot(); },
     /* on ne promet que ce qui est vraiment parti */
     dit: async (o) => { if (ESSAI) return mot({ mot: 'C’est un test, rien n’est parti' }); const t0 = Date.now(); await new Promise((r) => setTimeout(r, 60)); while (occupe && Date.now() - t0 < 5000) await new Promise((r) => setTimeout(r, 60)); const ok = !occupe && !enPanne; if (!ok) enPlus = true; mot({ mot: ok ? `${GENS[o][0]} le verra en ouvrant l’appli` : 'Pas encore envoyé, ça partira tout seul' }); },
-    signal: (p) => { if ((p?.new?.id ?? p?.old?.id ?? LIGNE) !== 1) bientot(); } };
+    signal: (p) => { const n = p?.new?.id ?? p?.old?.id ?? 0; if (n === 4 || !n) quatre.bientot(); if (n !== 1 && n !== 4) bientot(); } };
 })();
 /* un lien arrivé du raccourci avant la connexion : il attend, puis se range */
 const lienGarde2 = () => { const g = range('liste-lien'); if (g) { range('liste-lien', null); arrive(g); } };
+
+/* ---------- La ligne 4 : les téléphones à prévenir, et le loup de chacun ----------
+   Chacun n'écrit que ce qui est à lui : son téléphone, son loup. On relit avant d'écrire et on vérifie après, comme pour les attentions. */
+const quatre = (() => {
+  const LIGNE = 4, aDire = new Map(); let occupe = false, encore = false, attente, relire;
+  const net = (k) => { const p = regl['poil' + k] ?? 0, a = regl['pare' + k] ?? 0; return { poil: p, pare: a, m: regl['mLoup' + k] ?? (p || a ? 2 : 1) }; }, bon = (l) => l && PELAGES[l.poil] && PARURES[l.pare] && l.m > 0;
+  const habille = (k, l) => { const d = net(k), change = d.poil !== l.poil || d.pare !== l.pare; if (!change && regl['mLoup' + k] === l.m) return; Object.assign(regl, { ['poil' + k]: l.poil, ['pare' + k]: l.pare, ['mLoup' + k]: l.m }); garder('ici'); if (!change) return; ensemble.montre(); if (k !== enBas() && l.m > 2) mot({ mot: `${GENS[k][0]} a changé son loup` }); };
+  const passe = async () => { if (!db || cnx || ESSAI || !regl.moi) return; if (occupe) { encore = true; return; } occupe = true; clearTimeout(attente); const faits = new Map(aDire);
+    try { const l = await ensemble.ligne(LIGNE), t = { genre: 'liste-a-deux', tels: { ...l?.tels }, loups: { ...l?.loups } }, avant = l ? stable(t) : '', moi = enBas(), lui = autreQue(moi);
+      if (bon(t.loups[lui])) habille(lui, t.loups[lui]); if (bon(t.loups[moi]) && t.loups[moi].m >= net(moi).m) habille(moi, t.loups[moi]); else t.loups[moi] = net(moi);
+      for (const [id, f] of faits) { if (f) { for (const [x, y] of Object.entries(t.tels)) if (y.s?.e === f.s.e) delete t.tels[x]; t.tels[id] = f; } else delete t.tels[id]; }
+      if (stable(t) !== avant) { await ensemble.ecrit(LIGNE, t); clearTimeout(relire); relire = setTimeout(passe, 3600 + Math.random() * 900); } else for (const [id, f] of faits) if (aDire.get(id) === f) aDire.delete(id);
+    } catch { attente = setTimeout(passe, 15000); }
+    occupe = false; if (encore) { encore = false; passe(); } };
+  return { passe, bientot: (ms = 30) => { clearTimeout(attente); attente = setTimeout(passe, ms); }, tel: async (id, f) => { if (!id) return; aDire.set(id, f && { qui: f.qui, s: f.s, v: f.v }); await passe(); } };
+})();
+/* le facteur : la fonction « prevenir » de Supabase. Elle vérifie la connexion, et n'écrit qu'aux téléphones inscrits */
+const COURRIER = (() => {
+  const appelle = async (o) => { const j = (await db.auth.getSession()).data.session?.access_token; if (!j) throw 0; const r = await fetch(SUPABASE_URL + '/functions/v1/prevenir', { method: 'POST', keepalive: true, headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + j, 'Content-Type': 'application/json' }, body: JSON.stringify(o) }); if (!r.ok) throw r.status; return r.json(); };
+  return { cle: async () => { try { return (await appelle({ quoi: 'cle' })).cle ?? null; } catch { return null; } }, inscrit: (f) => quatre.tel(f.id, f), retire: (id) => quatre.tel(id, null), loups: (ms) => quatre.bientot(ms),
+    envoie: async (o) => { const r = await appelle(o); for (const id of r.morts ?? []) quatre.tel(id, null); return r; }, exemple: () => '<button type="button" class="lien" data-a="notifessai">M’en envoyer une pour voir</button>' };
+})();
+const ACTIONS_COURRIER = { notifessai: async () => { try { const r = await COURRIER.envoie({ quoi: 'essai', tel: notifs.tel(), titre: 'Toc toc', texte: 'Les notifications marchent.' }); if (!r.partis) mot({ mot: 'Elle n’est pas partie. Réessaie dans une minute.' }); } catch { mot({ mot: 'Pas de réseau, réessaie plus tard' }); } } };
+/* après un envoi réussi : ce que l'autre ne savait pas encore, et qui vient de moi */
+const PHRASES_N = { bisou: 't’envoie un bisou', calin: 't’envoie un câlin', patte: 'te fait coucou', fleur: 't’envoie des fleurs' };
+const annonce2 = (eux, t) => { const moi = enBas(), la = new Set(eux.att.map((a) => a.id)), frais = (x) => Date.now() - x < 864e5, p = t.prop, e = eux.prop, noms = () => restants(p.ids).map((s) => s.text).join(', ');
+  for (const a of t.att) if (a.de === moi && !la.has(a.id) && frais(new Date(a.quand))) notifs.previens('deux', 'a' + a.id, PHRASES_N[a.quoi] ?? PHRASES_N.bisou, a.mot || (a.photo ? 'Avec une photo' : ''));
+  if (!p?.ids.length || !frais(p.m)) return; if (p.de === moi && !p.rep && e?.id !== p.id) notifs.previens('prop', 'p' + p.id, restants(p.ids).some(pourSoir) ? 'te propose une soirée' : 'te propose une idée', noms()); if (p.de !== moi && p.rep === 'oui' && !(e?.id === p.id && e.rep)) notifs.previens('prop', 'r' + p.id, 'a dit oui', noms()); };
 
 /* ---------- Un message devient un sujet ---------- */
 const DEVINE = [['chitchat', /\b(raconte|te dire|te parler|ton avis|tu penses quoi|devine quoi|debat)\b/], ['films', /\b(film|serie|episode|saison|cine|cinema|netflix|canal|acteur|realisateur)s?\b/], ['voyages', /\b(week-?end|voyage|train|vol|avion|valise|hotel|road ?trip|partir|visiter)s?\b/], ['cuisine', /\b(recette|resto|restaurant|plat|cuisiner|manger|dessert|brunch|four)s?\b/], ['todo', /\b(acheter|reserver|imprimer|appeler|penser a|faut qu|n'oublie|oublie pas|rendez-vous)\b/]];
@@ -1792,7 +1868,7 @@ const colle = (x) => { if (lienSeul(x)) return colleLien(x); const s = brouillon
 const ferme = () => { if (anime) return; posePhrase(); if (brouillon) range('liste-brouillon', null); if (!brouillon) { const s = courant(); if (s && !s.text.trim()) s.text = 'Sans titre'; } ouvert = brouillon = duo = null; sur = 0; garder(); dessine(true); };
 const feuillette = (n) => { if (!duo || anime) return; posePhrase(); const i = (duo.indexOf(ouvert) + n + duo.length) % duo.length; ouvert = duo[i]; dessine(true); if (!calme()) joue($('#objet'), [{ transform: `translateX(${n * 60}px) rotate(${n * 3}deg)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 240, easing: 'ease-out', fill: 'none' }); };
 const ACTIONS = {
-  ...ACTIONS_TABLE, ...ACTIONS_ESSAI, ...ACTIONS_FRIGO, ...ACTIONS_ENVIES, ...VISITES,
+  ...ACTIONS_TABLE, ...ACTIONS_ESSAI, ...ACTIONS_FRIGO, ...ACTIONS_ENVIES, ...VISITES, ...ACTIONS_COURRIER, notifoui: () => notifs.active(),
   cherche: () => { cherche = cherche === null ? '' : null; aimes = ''; mot(null); dessine(); $('#cherche')?.focus(); },
   autre: () => { const xs = reste().filter((s) => s.id !== tirage); if (xs.length) tirage = xs[Math.floor(Math.random() * xs.length)].id; mot(null); dessine(); },
   fait: () => !anime && faitListe(tirage, $('.grand')),
@@ -1809,7 +1885,7 @@ const ACTIONS = {
   neuf: () => { voirNeuf = true; mot(null); dessine(true); }, luneuf: () => { voirNeuf = false; neuf = []; garder('ici'); dessine(true); },
   simule: () => { ecran = 'liste'; filtre = 'tout'; mot(null); dessine(); setTimeout(() => { const s = envoi(); silence = !!regl.notif.ajout; accueille([s, ...sujets]); if (silence) notifie(regl.titre, `${GENS[s.par][0]} a ajouté : ${s.text}`, s.id); silence = false; garder(); }, 900); },
   simulesoir: () => { ecran = 'liste'; filtre = 'tout'; mot(null); dessine(); setTimeout(() => { const f = pour('films')[0], p = pour('cuisine')[0], j = aujourdhui(); if (!f || !p) return; silence = !!regl.notif.soir; accueille(sujets.map((s) => (s === f || s === p ? { ...s, soir: j } : s.soir === j ? { ...s, soir: undefined } : s))); if (silence) notifie('Ce soir ?', phraseSoir(f, p), 'soir'); silence = false; garder(); }, 900); },
-  ...TESTE, sortir: async () => { if (ESSAI) return mot({ mot: 'Quitte d’abord le test' }); await SERVICE.sort(); mot(null); cnx = { etape: 'mail' }; dessine(); }, quittecx: () => { cnx = null; dessine(); },
+  ...TESTE, sortir: async () => { if (ESSAI) return mot({ mot: 'Quitte d’abord le test' }); await notifs.part(); await SERVICE.sort(); mot(null); cnx = { etape: 'mail' }; dessine(); }, quittecx: () => { cnx = null; dessine(); },
   avecmdp: () => { cnx = { etape: 'passe', mail: $('#cx-mail')?.value ?? cnx.mail }; dessine(); }, remail: () => { cnx = { etape: 'mail', mail: cnx.mail }; dessine(); },
   envoyercode: async () => { const mail = $('#cx-mail').value.trim(); if (!/^\S+@\S+\.\S+$/.test(mail)) { cnx.mail = mail; cnx.err = 'Écris ton adresse mail en entier.'; return dessine(); } cnx = { etape: 'mail', mail, attente: 1 }; dessine(); const err = await SERVICE.envoie(mail); cnx = err ? { etape: 'mail', mail, err } : { etape: 'code', mail }; dessine(); $('#cx-code')?.focus(); },
   entrer: async () => { const c = $('#cx-code').value.replace(/\D/g, ''), mail = cnx.mail; if (!c) { cnx.err = 'Écris le code reçu par mail.'; return dessine(); } cnx.attente = 1; const err = await SERVICE.verifie(mail, c); if (err) { cnx = { etape: 'code', mail, err }; return dessine(); } entre(); },
@@ -1846,9 +1922,9 @@ app.addEventListener('click', (e) => {
   if (d.id) return ouvre(+d.id, b); if (d.ouvre) return ouvre(+d.ouvre);
   if (d.va) { table = null; compte(d.va); mot(null); if (d.va === 'duo') return ouvreDuo('tout'); ecran = d.va; filtre = 'tout'; tirage = null; return dessine(); }
   if (d.duo) return ouvreDuo(d.duo); if (d.soir) return autreSoir(d.soir); if (d.nouveau) { ACTIONS.ajouter(d.nouveau); return; } if (d.annee) { annee = +d.annee; return dessine(); }
-  if (d.notif) { $('.notif')?.remove(); $('.faux')?.remove(); table = null; if (d.notif === 'soir') { neuf = []; ecran = 'soir'; garder('ici'); return dessine(); } return ouvre(+d.notif); } if (d.previens) { regl.notif = { ...regl.notif, [d.previens]: regl.notif[d.previens] ? 0 : 1 }; garder('ici'); return b.setAttribute('aria-pressed', !!regl.notif[d.previens]); }
+  if (d.notif) { $('.notif')?.remove(); $('.faux')?.remove(); table = null; if (d.notif === 'soir') { neuf = []; ecran = 'soir'; garder('ici'); return dessine(); } return ouvre(+d.notif); } if (d.previens) { return notifs.bascule(d.previens); }
   if (d.volet) return ouvreVolet(d.volet); if (d.ap) { passeDevant(d.ap)(); const k = devantAp; dessine(true); return k; }
-  if (d.regle || d.saison || d.moi) { const devant = passeDevant(d.regle), y = $('.defile').scrollTop; if (d.regle) regl[d.regle] = +d.v; if (d.saison) regl.saison = d.saison; if (d.moi) regl.moi = plume = d.moi; garder('ici'); dessine(); $('.defile').scrollTop = y; devant(); return; }
+  if (d.regle || d.saison || d.moi) { const devant = passeDevant(d.regle), y = $('.defile').scrollTop; if (d.regle) { regl[d.regle] = +d.v; if (/^(poil|pare)/.test(d.regle)) loupChange(d.regle.slice(-1)); } if (d.saison) regl.saison = d.saison; if (d.moi) { regl.moi = plume = d.moi; notifs.veille(); COURRIER.loups(300); } garder('ici'); dessine(); $('.defile').scrollTop = y; devant(); return; }
   const s = courant(); if (!s) return;
   if (d.range) { range2(s, d.range); if (!brouillon) garder(); return majFiche(); }
   if (d.envie) { s['like' + d.envie] = !s['like' + d.envie]; b.setAttribute('aria-pressed', s['like' + d.envie]); return brouillon ? 0 : garder(); }
