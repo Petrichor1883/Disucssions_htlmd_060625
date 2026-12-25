@@ -1699,9 +1699,9 @@ const quatre = (() => {
     occupe = false; if (encore) { encore = false; passe(); } };
   return { passe, bientot: (ms = 30) => { clearTimeout(attente); attente = setTimeout(passe, ms); }, tel: async (id, f) => { if (!id) return; aDire.set(id, f && { qui: f.qui, s: f.s, v: f.v }); await passe(); } };
 })();
-/* le facteur : la fonction « prevenir » de Supabase. Elle vérifie la connexion, et n'écrit qu'aux téléphones inscrits */
+/* le facteur : prevenir.ts, installé dans Supabase sous le nom « smart-worker » (nom donné au hasard par Supabase, il ne se change pas). Elle vérifie la connexion, et n'écrit qu'aux téléphones inscrits */
 const COURRIER = (() => {
-  const appelle = async (o) => { const j = (await db.auth.getSession()).data.session?.access_token; if (!j) throw 0; const r = await fetch(SUPABASE_URL + '/functions/v1/prevenir', { method: 'POST', keepalive: true, headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + j, 'Content-Type': 'application/json' }, body: JSON.stringify(o) }); if (!r.ok) throw r.status; return r.json(); };
+  const appelle = async (o) => { const j = (await db.auth.getSession()).data.session?.access_token; if (!j) throw 0; const r = await fetch(SUPABASE_URL + '/functions/v1/smart-worker', { method: 'POST', keepalive: true, headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + j, 'Content-Type': 'application/json' }, body: JSON.stringify(o) }); if (!r.ok) throw r.status; return r.json(); };
   return { cle: async () => { try { return (await appelle({ quoi: 'cle' })).cle ?? null; } catch { return null; } }, inscrit: (f) => quatre.tel(f.id, f), retire: (id) => quatre.tel(id, null), loups: (ms) => quatre.bientot(ms),
     envoie: async (o) => { const r = await appelle(o); for (const id of r.morts ?? []) quatre.tel(id, null); return r; }, exemple: () => '<button type="button" class="lien" data-a="notifessai">M’en envoyer une pour voir</button>' };
 })();
