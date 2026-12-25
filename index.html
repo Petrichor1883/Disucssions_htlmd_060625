@@ -185,6 +185,8 @@ input::-webkit-search-cancel-button{display:none}
 .saisons{display:flex;flex-wrap:wrap;gap:8px}.saisons button{height:44px;padding:0 15px;border-radius:22px;background:#fff;font-weight:700}#vrailien{display:flex;gap:8px}#vrailien input{flex:1;height:50px;border:0;border-radius:16px;padding:0 14px;background:#fff}#vrailien input::placeholder{color:#5E5B6E;opacity:1}#vrailien button{height:50px;padding:0 18px;border-radius:25px;background:#1B1A21;color:#fff;font-weight:700}}
 
 @media(max-width:389px){.hurleurs{scale:.8;transform-origin:100% 100%}}
+.guide2 .puces{margin:0 0 14px}.etapes .envie:disabled{opacity:.55}
+.faitvoir{display:block;margin-top:10px;padding:14px 14px 15px;border-radius:14px;background:#fff;color:#1B1A21;font-size:16px;line-height:30px;font-weight:600;overflow-wrap:anywhere}.faitvoir i{font-style:normal;padding:3px 7px;border-radius:7px;background:#DCEBFF;color:#0A58B8;-webkit-box-decoration-break:clone;box-decoration-break:clone}.faitvoir u{text-decoration:none;margin-left:4px;padding:2px 6px;border-radius:6px;background:#0A58B8;color:#fff}
 /* ==== La boîte, les décors, le frigo ==== */
 .table{position:absolute;inset:0;overflow:hidden;z-index:11;isolation:isolate;--k:calc(var(--bas) + 86px)}
 .fantome{z-index:-1;pointer-events:none}
@@ -321,6 +323,24 @@ span.dit{display:grid;place-items:center;pointer-events:none}
 .s-voyages.bilan .plus2{padding:6px 12px 0;border-bottom:7px solid #fff}
 /* la place de Brushbuddy, assis sur le bouton sans cacher la date */
 .loupe.deatt:not(.avecphoto) .commandes2{margin-top:46px}
+/* ==== Une musique sur le frigo ==== */
+.dymo.air{background:#0A5C5B;max-width:128px;overflow-wrap:anywhere}.dymo.air i{display:block;font-style:normal;font-size:12px;line-height:15px;font-weight:600}
+.photo2 .dymo.air{margin-top:2px;z-index:2}
+.choix .tuileair{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:14px;padding:4px 18px 4px 8px}.choix .tuileair svg{width:72px;height:72px}
+.feuille2.avecair .avec,.feuille2.avecair .choix{display:none}
+.blocair{margin-bottom:16px}.ligneair{display:flex;gap:8px}
+.ligneair input{flex:1;min-width:0;height:54px;padding:0 14px;border:0;box-shadow:inset 0 0 0 2px #1B1A21;border-radius:14px;background:#fff;color:#1B1A21;font-family:inherit;font-size:17px;font-weight:600}
+.ligneair button{flex:none;height:54px;padding:0 16px;border-radius:14px;background:#1B1A21;color:#fff;font-size:17px;font-weight:700}
+.lienair{margin:6px 0 0;min-height:22px;font-size:15px;line-height:22px;font-weight:600}.lienair .lien{height:auto;min-height:44px;margin:-11px 0;padding:0 4px;font-size:15px;color:inherit}
+.piedair{display:flex;gap:8px;margin-top:16px}.piedair button{flex:1;height:58px;border:0;font-size:18px}.piedair .plein{background:#F7C844;color:#1B1A21}.piedair .creux{background:#fff;color:#1B1A21;box-shadow:inset 0 0 0 2px #1B1A21}
+.loupe.sonne>svg{width:min(210px,27vh);height:min(210px,27vh)}
+.titreair{color:#fff;max-width:100%;overflow-wrap:anywhere}.titreair b{display:block;font-size:27px;line-height:33px;font-weight:800;text-wrap:balance}.titreair span{display:block;margin-top:2px;font-size:18px;line-height:25px;font-weight:600}
+.loupe.sonne blockquote{font-size:20px;line-height:27px;font-weight:600}
+.loupe.sonne .ecoute{display:grid;place-items:center;width:100%;height:58px;margin:0;border-radius:29px;background:#F7C844;color:#1B1A21;font-size:19px;font-weight:800;text-decoration:none}
+.loupe.sonne a.lien{display:grid;place-items:center;height:44px;margin:-8px 0;color:#fff}
+.loupe.sonne:not(.avecphoto) .commandes2,.loupe.sonne .commandes2{margin-top:0}.loupe.deatt.sonne .commandes2 button{background:#fff;color:#1B1A21}
+.loupe.sonne.avecphoto .grandepola{width:min(62%,34vh)}
+@media(max-height:760px){.titreair b{font-size:23px;line-height:28px}.loupe.sonne{gap:10px}.loupe.sonne blockquote{font-size:18px;line-height:24px}.choix .tuileair svg{width:52px;height:52px}}
 /* ==== Proposer, l'intérieur du frigo, choisir, les photos, les caresses ==== */
 /* la porte du haut : ce qui est proposé ou décidé */
 .pince{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(var(--s,.4));cursor:pointer;display:block;text-align:left}.tampon{position:absolute;left:50%;top:50%;margin:-46px 0 0 -128px;width:256px;height:92px;display:grid;place-items:center;border:8px solid #1F7A5C;border-radius:14px;background:rgba(255,255,255,.94);color:#1F7A5C;font-size:50px;font-weight:800;font-style:normal;transform:rotate(-14deg);z-index:4}
@@ -652,7 +672,7 @@ const partage = Partage({
 });
 const garderIci = () => { range('liste-copie', { sujets, socle: partage.socle(), attend: partage.enAttente() }); range('liste-reglages', regl); range('liste-neuf', neuf); };
 const garder = (tarde) => { if (tarde !== 'ici' && !ESSAI) partage.modifie(tarde ? 700 : 30); garderIci(); };
-const charger = async () => { const vide = !sujets.length; ensemble.passe(); quatre.passe(); await partage.charger(); if (vide && !anime && !tape()) dessine(true); };
+const charger = async () => { const vide = !sujets.length; ensemble.passe(); quatre.passe(); await partage.charger(); depot.passe(); if (vide && !anime && !tape()) dessine(true); };
 const ecouter = () => { try { canal?.unsubscribe(); canal = db.channel('l-' + Date.now()).on('postgres_changes', { event: '*', schema: 'public', table: 'Liste' }, (p) => { partage.charger(); ensemble.signal(p); }).subscribe(); } catch {} };
 const ouvrirListe = async () => { cnx = null; dessine(); await charger(); ecouter(); lienGarde2(); notifs.veille(); };
 addEventListener('online', () => db && !cnx && charger());
@@ -915,7 +935,7 @@ const vueFrigo = () => {
   porte.veille(); const xs = porte.dehors(), L = porte.lieux(xs), p0 = attendue(), ps = p0 ? restants(p0.ids) : decides(), aMoi = p0 && p0.de !== enBas(), o = autreQue(enBas());
   if (aMoi && !p0.vu) { p0.vu = true; gardeProp(); }
   return `<section class="table frigo" role="dialog" aria-label="Le frigo"><div class="porte congel">${REFLETS}<h1 class="marque">Le frigo</h1><div class="cesoir">${ps.length ? `<p>${p0 ? (aMoi ? `${GENS[o][0]} te propose` : `Proposé à ${GENS[o][0]}`) : 'C’est décidé'}</p>` + ps.map((s, i) => `<button type="button" class="pince" data-pince="${s.id}" aria-label="${h(s.text)}" style="${[['--x:26px;--y:46px;--s:.54;--r:-3deg'], ['--x:0px;--y:52px;--s:.47;--r:-4deg', '--x:146px;--y:66px;--s:.47;--r:3deg'], ['--x:2px;--y:50px;--r:-5deg', '--x:104px;--y:62px;--r:4deg', '--x:200px;--y:44px;--r:-3deg']][ps.length - 1][i]}${table.aPoser?.includes(s.id) ? ';visibility:hidden' : ''}">${objet(s)}${AIMANT(DESSINS[['etoile', 'coeur', 'citron'][i]])}</button>`).join('') : '<p>Rien de proposé pour l’instant.</p>'}</div><i class="poignee"></i></div>
-<div class="porte grandeporte">${REFLETS}<div class="zone">${xs.length ? [...xs].reverse().map(({ k, a, s }) => { const [x, y, r] = L.get(k), ou = `style="--x:${x}%;--y:${y}%;--r:${r}deg"`; if (!a) return `<button type="button" class="aimant" data-aimant="${k}" aria-label="${h(s.text)}" ${ou}>${AIMANT(dessinDe(s))}<span class="dymo">${h(court(s.text))}</span></button>`; const ph = photoDe(a); return `<button type="button" class="aimant deatt${ph ? ' photo2' : ''}" data-aimant="${k}" aria-label="${ATTENTIONS[a.quoi][0]} de ${GENS[a.de][0]}${ph ? ', avec une photo' : ''}${a.mot ? ', ' + h(a.mot) : ''}" ${ou}>${ph ? POLA(ph, AIMANT(dessinAtt(a))) : AIMANT(dessinAtt(a))}${a.mot ? `<span class="doux">${h(debut(a.mot))}</span>` : ''}</button>`; }).join('') : '<p class="vide">La porte est vide. Ouvre le tiroir pour y mettre un aimant.</p>'}</div><button type="button" class="poignee" data-a="ouvre" aria-label="Ouvrir le frigo"></button></div>
+<div class="porte grandeporte">${REFLETS}<div class="zone">${xs.length ? [...xs].reverse().map(({ k, a, s }) => { const [x, y, r] = L.get(k), ou = `style="--x:${x}%;--y:${y}%;--r:${r}deg"`; if (!a) return `<button type="button" class="aimant" data-aimant="${k}" aria-label="${h(s.text)}" ${ou}>${AIMANT(dessinDe(s))}<span class="dymo">${h(court(s.text))}</span></button>`; const ph = photoDe(a); return `<button type="button" class="aimant deatt${ph ? ' photo2' : ''}" data-aimant="${k}" aria-label="${ATT(a)[0]} de ${GENS[a.de][0]}${a.son ? ', ' + h(a.son.t) : ''}${ph ? ', avec une photo' : ''}${a.mot ? ', ' + h(a.mot) : ''}" ${ou}>${ph ? POLA(ph, AIMANT(dessinAtt(a))) : AIMANT(dessinAtt(a))}${a.son ? etiqAir(a.son) : a.mot ? `<span class="doux">${h(debut(a.mot))}</span>` : ''}</button>`; }).join('') : '<p class="vide">La porte est vide. Ouvre le tiroir pour y mettre un aimant.</p>'}</div><button type="button" class="poignee" data-a="ouvre" aria-label="Ouvrir le frigo"></button></div>
 <button type="button" class="coin" data-a="quittetable" aria-label="Quitter">${croix}</button><button type="button" class="attention" data-a="offrir" aria-label="Envoyer une attention à ${GENS[o][0]}">${AIMANT(LEVRES)}Pour ${GENS[o][0]}</button>${porte.tiroir()}<div class="commandes">${aMoi ? '<button type="button" class="creux" data-a="ouvre">Autre idée</button><button type="button" class="plein" data-a="accepte">D’accord</button>' : '<button type="button" class="plein" data-a="ouvre">Ouvrir le frigo</button>'}</div></section>`;
 };
 const vueTable = () => (table.etape === 'boite' ? vueBoite() : table.etape === 'frigo' ? vueFrigo() : table.etape === 'bilan' ? vueBilan() : vueScene());
@@ -1035,7 +1055,7 @@ app.addEventListener('pointerup', poseDoigt); app.addEventListener('pointercance
 const SOLS = { noel: '#fff', hiver: '#fff', printemps: '#4E9468', ete: '#FFE3A8', automne: '#A5481D', rien: '#fff' };
 const paysage = () => { const f = BOUT[saison()], w = larg(); return f ? f(w) : [150, colline(w, 150, 108, SOLS.rien, 14)]; };
 const ACTIONS_ESSAI = {
-  raccourci: () => ouvreRaccourci(), copieadresse: () => copieAdresse(),
+  raccourci: () => { ouvreRaccourci(); prepareR(); }, copieadresse: () => copieAdresse(), versliste: () => versR('liste'), versfrigo: () => versR('frigo'),
 };
 const barreMot = () => (dernier ? `<div id="mot" role="status"><span>${h(dernier.mot)}</span><span style="display:flex">${dernier.va ? `<button type="button" data-va="${dernier.va}">Voir</button>` : ''}${dernier.sur ? '<button type="button" data-a="surporte">Sur la porte</button>' : ''}${dernier.noter ? '<button type="button" data-a="noter">Noter</button>' : ''}${dernier.id && !dernier.voir ? '<button type="button" data-a="annuler">Annuler</button>' : ''}${dernier.voir ? '<button type="button" data-a="neuf">Voir</button>' : ''}</span></div>` : '');
 /* ---------- Ce soir : un plat, un film, de quoi parler. On tire au hasard ou on choisit, puis on propose. Une fois décidé, la nuit tombe. ---------- */
@@ -1073,24 +1093,31 @@ const lienGarde = () => { const x = location.href.split(/[?&]garde=/)[1] ?? ''; 
 addEventListener('load', () => { const g = lienGarde(); if (!g) return; try { history.replaceState(null, '', location.pathname); } catch {} setTimeout(() => (cnx ? range('liste-lien', g) : arrive(g)), 400); });
 /* ---------- Réglages : la marche à suivre du raccourci, une fois par téléphone ---------- */
 let guideR = 0;
-const adresseGarde = () => location.href.split(/[?#]/)[0] + '?garde=';
-const blocPartage = () => `<div class="bloc"><h2>YouTube et Instagram</h2><p class="petit">Tu regardes une vidéo, tu touches Partager, puis Liste. Elle arrive ici, déjà rangée.</p><button type="button" class="envie" data-a="raccourci" style="--p:var(--encre);width:100%">L’installer sur ce téléphone</button></div>`;
-const vueRaccourci = () => `<section class="choisir guide2" role="dialog" aria-label="Partager vers la liste"><div class="feuille3"><header><h2>Partager vers la liste</h2><button type="button" class="ferme2" data-a="fermechoix" aria-label="Fermer">${croix}</button></header><div class="papiers"><p class="intro">À faire une seule fois, dans l’appli Raccourcis de l’iPhone.</p><ol class="etapes"><li>Copie cette adresse.<button type="button" class="envie" data-a="copieadresse" style="--p:var(--encre)">Copier l’adresse</button></li><li>Dans Raccourcis, touche <b>+</b>, puis <b>Ajouter une action</b>. Cherche <b>Ouvrir les URL</b>.</li><li>Colle l’adresse dans le champ. Juste après, sans espace, ajoute <b>Entrée de raccourci</b>.</li><li>Renomme-le <b>Liste</b>. Dans <b>Détails</b>, active <b>Dans la feuille de partage</b>.</li></ol><p class="petit">Ensuite, dans YouTube ou Instagram : Partager, puis Liste. Instagram ne donne pas le titre, tu l’écriras.</p><p class="petit">La vidéo s’ouvre dans Safari. La première fois, il te demande de te connecter. Ensuite, elle se range dans votre liste, et tu la retrouves aussi depuis l’icône.</p></div></div></section>`;
-const ouvreRaccourci = () => { if (anime) return; guideR = 1; mot(null); $('.choisir')?.remove(); scene.insertAdjacentHTML('beforeend', vueRaccourci()); $('.guide2 .ferme2').focus({ preventScroll: true }); place2(); if (calme()) return; joue($('.guide2'), [{ backgroundColor: 'rgba(27,26,33,0)' }, { backgroundColor: 'rgba(27,26,33,.62)' }], { duration: 240, fill: 'none' }); joue($('.feuille3'), [{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: 400, easing: DOUX, fill: 'none' }); };
-const copieAdresse = async () => { const b = $('.guide2 [data-a=copieadresse]'), x = adresseGarde(); let ok = 0; try { await navigator.clipboard.writeText(x); ok = 1; } catch { const t = document.createElement('textarea'); t.value = x; t.readOnly = true; t.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px'; document.body.append(t); t.select(); try { ok = document.execCommand('copy'); } catch {} t.remove(); } if (b?.isConnected) b.textContent = ok ? 'Adresse copiée' : 'La copie n’a pas marché'; };
+const adresseGarde = () => depot.adresse(guideR);
+const blocPartage = () => `<div class="bloc"><h2>Le menu Partager</h2><p class="petit">Dans YouTube, Instagram ou Spotify, touche Partager, puis Liste. Ça part tout seul, sans ouvrir l’appli.</p><button type="button" class="envie" data-a="raccourci" style="--p:var(--encre);width:100%">L’installer sur ce téléphone</button></div>`;
+/* deux raccourcis possibles, faits pareil : un vers la liste, un vers le frigo */
+const NOM_R = () => ({ liste: 'Liste', frigo: `Musique pour ${GENS[autreQue(enBas())][0]}` });
+const boutonAdresse = () => { const e = depot.etat(); return e === 'non' ? '<p class="petit">Pas encore prêt de ce côté. Réessaie un peu plus tard.</p>' : `<button type="button" class="envie" data-a="copieadresse" style="--p:var(--encre)"${e === 'ok' ? '' : ' disabled'}>${e === 'attend' ? 'Un instant…' : 'Copier mon adresse'}</button>`; };
+const corpsRaccourci = () => `<div class="puces" role="group" aria-label="Où ça arrive">${[['liste', 'Vers la liste'], ['frigo', 'Musique vers le frigo']].map(([k, n]) => `<button type="button" data-a="vers${k}" aria-pressed="${guideR === k}">${n}</button>`).join('')}</div><p class="intro">À faire une seule fois, dans l’appli Raccourcis de l’iPhone.</p><ol class="etapes"><li><span id="monadresse">${boutonAdresse()}</span></li><li>Dans Raccourcis, touche <b>+</b>. Cherche <b>Obtenir le contenu de l’URL</b> et ajoute-la.</li><li>Touche le nom en haut, puis <b>Renommer</b> : <b>${NOM_R()[guideR]}</b>.</li><li>Touche <b>ⓘ</b>, active <b>Dans la feuille de partage</b>, puis referme cette fenêtre.</li><li>Dans l’action, touche <b>URL</b> et colle l’adresse. Sans rien fermer, touche <b>Entrée de raccourci</b>, juste au‑dessus du clavier. Tu dois voir ceci :<span class="faitvoir" aria-hidden="true">Obtenir le contenu de <i>https://…&amp;lien=<u>Entrée de raccourci</u></i></span></li></ol><p class="petit">Ensuite, ${guideR === 'frigo' ? 'dans YouTube ou Spotify' : 'dans YouTube, Instagram ou Spotify'} : Partager, Plus, puis ${NOM_R()[guideR]}. La première fois, choisis <b>Toujours autoriser</b>.</p><p class="petit">Ton adresse est personnelle : avec elle, on peut ajouter à votre liste, mais pas la lire. Garde-la pour toi.</p>`;
+const vueRaccourci = () => `<section class="choisir guide2" role="dialog" aria-label="Le menu Partager"><div class="feuille3"><header><h2>Le menu Partager</h2><button type="button" class="ferme2" data-a="fermechoix" aria-label="Fermer">${croix}</button></header><div class="papiers">${corpsRaccourci()}</div></div></section>`;
+const versR = (k) => { guideR = k; const e = $('.guide2 .papiers'); if (e) { e.innerHTML = corpsRaccourci(); e.querySelector(`[data-a=vers${k}]`)?.focus({ preventScroll: true }); } };
+const prepareR = async () => { await depot.prepare(); const e = $('#monadresse'); if (e) e.innerHTML = boutonAdresse(); };
+const ouvreRaccourci = () => { if (anime) return; guideR = 'liste'; mot(null); $('.choisir')?.remove(); scene.insertAdjacentHTML('beforeend', vueRaccourci()); $('.guide2 .ferme2').focus({ preventScroll: true }); place2(); if (calme()) return; joue($('.guide2'), [{ backgroundColor: 'rgba(27,26,33,0)' }, { backgroundColor: 'rgba(27,26,33,.62)' }], { duration: 240, fill: 'none' }); joue($('.feuille3'), [{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: 400, easing: DOUX, fill: 'none' }); };
+const copieAdresse = async () => { const b = $('.guide2 [data-a=copieadresse]'), x = adresseGarde(); if (!x) return; let ok = 0; try { await navigator.clipboard.writeText(x); ok = 1; } catch { const t = document.createElement('textarea'); t.value = x; t.readOnly = true; t.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px'; document.body.append(t); t.select(); try { ok = document.execCommand('copy'); } catch {} t.remove(); } if (b?.isConnected) b.textContent = ok ? 'Adresse copiée, à coller plus bas' : 'La copie n’a pas marché'; };
 /* ---------- Tester sans l'autre, dans la vraie appli : tout marche, rien n'est gardé ni envoyé ----------
    Pendant le test, ESSAI garde la vraie liste intacte à part. Toutes les écritures (téléphone, liste, attentions, photos) sont coupées.
    Quitter recharge l'appli : elle relit ce qu'elle avait avant. */
-const blocEssai = () => { const o = GENS[autreQue(enBas())][0], B = (q, t) => `<button type="button" class="envie" data-a="teste${q}" style="--p:var(--encre);width:100%;margin-top:10px">${t}</button>`; return `<div class="bloc"><h2>Tester sans ${o}</h2><p class="petit">Pour voir ce que ça donne quand ${o} t’écrit. Rien n’est gardé ni envoyé : tout s’efface quand tu quittes le test.</p>${B('bisou', `${o} t’envoie un bisou`)}${B('prop', `${o} te propose une soirée`)}${B('oui', `${o} dit oui à ta proposition`)}</div>`; };
+const blocEssai = () => { const o = GENS[autreQue(enBas())][0], B = (q, t) => `<button type="button" class="envie" data-a="teste${q}" style="--p:var(--encre);width:100%;margin-top:10px">${t}</button>`; return `<div class="bloc"><h2>Tester sans ${o}</h2><p class="petit">Pour voir ce que ça donne quand ${o} t’écrit. Rien n’est gardé ni envoyé : tout s’efface quand tu quittes le test.</p>${B('bisou', `${o} t’envoie un bisou`)}${B('son', `${o} te propose une musique`)}${B('prop', `${o} te propose une soirée`)}${B('oui', `${o} dit oui à ta proposition`)}</div>`; };
 const finTest = () => location.reload();
 const commenceTest = async () => { if (ESSAI) return true; if (!(await ensemble.pause())) { mot({ mot: 'Un envoi est en cours. Réessaie dans un instant.' }); return false; } ESSAI = { sujets }; sujets = JSON.parse(JSON.stringify(sujets));
   const b = document.createElement('div'); b.id = 'bandeau'; b.setAttribute('role', 'status'); b.innerHTML = '<span>Test : rien n’est gardé</span><button type="button">Quitter</button>'; b.querySelector('button').addEventListener('click', (e) => { e.stopPropagation(); finTest(); }); app.append(b); app.classList.add('enTest'); return true; };
 const TESTS = {
   bisou: () => { const o = autreQue(enBas()); ecran = 'liste'; attentions.push({ id: Date.now(), de: o, quoi: 'bisou', mot: MOT_LONG, photo: 'ex1', quand: new Date().toISOString(), vu: false }); },
+  son: () => { const o = autreQue(enBas()); ecran = 'liste'; attentions.push({ id: Date.now(), de: o, quoi: 'patte', mot: 'Pour la cuisine, ce soir', son: { ...EXEMPLE_AIR }, quand: new Date().toISOString(), vu: false }); },
   prop: () => { const o = autreQue(enBas()), xs = SOIR.map((k) => { const l = pour(k).filter((s) => !s.soir); return (l.find((s) => s['like' + o]) ?? l[0])?.id; }).filter(Boolean); choisis().forEach((s) => { if (s) delete s.soir; }); prop = { id: Date.now(), de: o, ids: xs, quand: new Date().toISOString(), vu: false, rep: null, su: false, tenus: [] }; ecran = 'deux'; },
   oui: () => { let p = attendue(); if (!p || p.de !== enBas()) { TESTS.prop(); p = prop; p.de = enBas(); } const xs = restants(p.ids); choisis().forEach((s) => { if (s) delete s.soir; }); xs.filter(pourSoir).forEach((s) => { s.soir = aujourdhui(); }); prop = { ...p, rep: 'oui', su: false, tenus: xs.filter((s) => !pourSoir(s)).map((s) => s.id) }; ecran = 'deux'; } };
 const testeAvec = async (q) => { if (!(await commenceTest())) return; table = choix = null; ouvert = brouillon = duo = cine = null; voirNeuf = false; TESTS[q](); mot(null); dessine(); };
-const TESTE = { testebisou: () => testeAvec('bisou'), testeprop: () => testeAvec('prop'), testeoui: () => testeAvec('oui') };
+const TESTE = { testebisou: () => testeAvec('bisou'), testeson: () => testeAvec('son'), testeprop: () => testeAvec('prop'), testeoui: () => testeAvec('oui') };
 
 const ICONE = (t) => `<svg width="${t}" height="${t}" viewBox="0 0 62 62" aria-hidden="true"><rect width="62" height="62" rx="16" fill="#E5E2F6"/>${G4('<path d="M0 0H46V58L41.400 52L36.800 58L32.200 52L27.600 58L23 52L18.400 58L13.800 52L9.200 58L4.600 52L0 58Z" fill="#F7C844"/>', 15, 10, 0).replace('rotate(0)', 'scale(.7)')}</svg>`;
 
@@ -1246,6 +1273,52 @@ setInterval(vie, 6000);
 
 app.addEventListener('click', (e) => { const l = e.target.closest?.('.pile .loup'); if (!l || calme()) return; const p = dansListe(); if (!p) return; const k = l.dataset.l, n = bords(p).filter((b) => b.trou >= 0).length; if (n > 1) file2(k, meute[k] + 1 < n ? meute[k] + 1 : meute[k] - 1); });
 
+/* ---------- Une musique sur le frigo ----------
+   Une attention comme les autres, avec en plus a.son = { t: le titre, u: le lien s'il y en a un }.
+   Chacun écoute dans son appli : Gabriel sur YouTube, Iris sur Spotify. Le lien vient de la même appli : il s'ouvre. Sinon, on y cherche le titre.
+   a.quoi reste « patte » : un téléphone pas encore à jour montre un coucou au lieu de se bloquer. */
+const JUKE = { G: 'yt', I: 'sp' }, NOM_J = { yt: 'YouTube', sp: 'Spotify' }, AIR_MAX = 90;
+/* on ne garde que l'adresse du morceau, sans ce qui dit qui l'a partagé ; toute autre adresse est refusée */
+const airDe = (x) => { let u; try { u = new URL(x); } catch { return null; } if (!/^https?:$/.test(u.protocol)) return null; const n = u.hostname.replace(/^(www|m|music)\./, '');
+  if (n === 'youtu.be' || n === 'youtube.com') { const id = n === 'youtu.be' ? u.pathname.slice(1) : u.searchParams.get('v') ?? /^\/(?:shorts|live|embed)\/([\w-]+)/.exec(u.pathname)?.[1]; return /^[\w-]{11}$/.test(id ?? '') ? { s: 'yt', u: 'https://www.youtube.com/watch?v=' + id } : null; }
+  if (n === 'open.spotify.com') { const m = /^\/(?:intl-[a-z-]+\/)?(track|album|playlist|artist|episode|show)\/(\w{22})\/?$/i.exec(u.pathname); return m ? { s: 'sp', u: `https://open.spotify.com/${m[1].toLowerCase()}/${m[2]}` } : null; }
+  if (n === 'spotify.link') { const m = /^\/(\w{5,30})\/?$/.exec(u.pathname); return m ? { s: 'sp', u: 'https://spotify.link/' + m[1] } : null; }
+  return null; };
+/* ce qui arrive de l'autre téléphone est revérifié */
+const netSon = (s) => { const t = typeof s?.t === 'string' ? s.t.replace(/\s+/g, ' ').trim().slice(0, AIR_MAX) : '', l = airDe(s?.u ?? ''); return t ? { t, ...(l ? { u: l.u } : {}) } : null; };
+const chercheAir = (s, t) => (s === 'yt' ? 'https://www.youtube.com/results?search_query=' : 'https://open.spotify.com/search/') + encodeURIComponent(t);
+/* « Artiste - Titre », comme sur YouTube */
+const air2 = (t) => { const m = /^(.{1,60}?)\s+[-–—]\s+(.+)$/.exec(t); return m ? [m[2], m[1]] : [t, '']; };
+const NOTE_A = [[1.6, 3, '#0A5C5B'], [0, 0, '#12908E']].map(([x, y, c]) => `<g transform="translate(${x} ${y})">` + EL(-17, 21, 12.5, 9.5, c, -20) + EL(18, 14, 12.5, 9.5, c, -20) + P('M-11.500-20L30-30V-14L-11.500-4Z', c) + R(-11.5, -14, 6.4, 35, c) + R(23.6, -24, 6.4, 37, c) + '</g>').join('') + P('M-11.500-20L30-30V-25L-11.500-15Z', '#5CC4BE') + EL(-20, 18.5, 4.6, 2.6, '#5CC4BE', -24) + EL(15, 11.5, 4.6, 2.6, '#5CC4BE', -24);
+/* pour les boutons « Tester sans l'autre » */
+const EXEMPLE_AIR = { t: 'Claude Debussy - Clair de lune' };
+const AIR = ['Musique', () => NOTE_A, 'La la la !'];
+const ATT = (a) => (a.son ? AIR : ATTENTIONS[a.quoi] ?? ATTENTIONS.bisou);
+const etiqAir = (s, seul) => { const [t, q] = air2(s.t), c = (x, n) => h(x.length <= n ? x : [...x].slice(0, n - 1).join('').replace(/\s+\S*$/, '') + '…'); return `<span class="dymo air">${c(t, 28)}${q && !seul ? `<i>${c(q, 20)}</i>` : ''}</span>`; };
+/* écouter : chacun son appli d'abord, le lien d'origine ensuite */
+const ecouteAir = (s) => { const mien = JUKE[enBas()], l = airDe(s.u ?? ''), a = (u, c, t) => `<a class="${c}" href="${h(u)}" target="_blank" rel="noopener noreferrer">${t}</a>`; return l?.s === mien ? a(l.u, 'plein ecoute', `Écouter sur ${NOM_J[mien]}`) : a(chercheAir(mien, s.t), 'plein ecoute', `Écouter sur ${NOM_J[mien]}`) + (l ? a(l.u, 'lien', `Ouvrir le lien ${NOM_J[l.s]}`) : ''); };
+const vueAir = (a) => { const [t, q] = air2(a.son.t); return `<div class="titreair"><b>${h(t)}</b>${q ? `<span>${h(q)}</span>` : ''}</div>${a.mot && !photoDe(a) ? `<blockquote>« ${h(a.mot)} »</blockquote>` : ''}`; };
+/* un titre propre à chercher : « Artiste - Titre ». Sans artiste dans le titre, c'est le nom de la chaîne */
+const netAir = (site, titre, auteur) => { if (site === 'sp') return titre.trim().slice(0, AIR_MAX); const t = titre.replace(/\s*[([][^)\]]*\b(audio|lyrics?|paroles|visuali[sz]er|mv|hq)\b[^)\]]*[)\]]/gi, '').trim(), q = auteur.replace(/ - Topic$/, '').replace(/\s*(VEVO|Official|Officiel)$/i, '').trim(); return t ? netTitre((q && !/\s[-–—]\s/.test(t) && !nu(t).includes(nu(q)) ? q + ' - ' : '') + t) : ''; };
+/* le titre, demandé à YouTube ou à Spotify sans compte et sans dire qui demande */
+const titreAir = async (l) => { try { const r = await fetch((l.s === 'yt' ? 'https://www.youtube.com/oembed?format=json&url=' : 'https://open.spotify.com/oembed?url=') + encodeURIComponent(l.u), { signal: AbortSignal.timeout(8000), referrerPolicy: 'no-referrer', credentials: 'omit' }); if (!r.ok) return ''; const d = await r.json(); return netAir(l.s, String(d.title ?? ''), String(d.author_name ?? '')); } catch { return ''; } };
+/* ---- la feuille « Une musique » : un seul champ, où l'on colle un lien ou écrit un titre ---- */
+let airPret = null, airAttend = null;
+const ditAir = (t) => { const e = $('.offrir .lienair'); if (e) e.innerHTML = t; place2(); };
+const blocAir = () => `<div class="blocair"><label for="air">Colle un lien, ou écris un titre</label><div class="ligneair"><input id="air" type="text" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" maxlength="400"><button type="button" data-a="colleair">Coller</button></div><p class="lienair" role="status">Un lien YouTube ou Spotify.</p></div>`;
+const piedAir = () => '<div class="piedair"><button type="button" class="creux" data-a="sonnon">Retour</button><button type="button" class="plein" data-a="envoieair">Envoyer</button></div>';
+const litAir = async (x) => { const e = $('#air'), brut = /https?:\/\/\S+/i.exec(x)?.[0]; if (!e || !brut) return; const l = airDe(brut.replace(/[)\].,;]+$/, '')); if (!l) { airPret = null; return ditAir('Ce lien ne vient ni de YouTube ni de Spotify.'); } airPret = l; e.value = ''; ditAir('Je cherche le titre…'); const moi = (airAttend = titreAir(l)), t = await moi; if (airAttend !== moi) return; airAttend = null; if (!$('#air') || airPret !== l) return;
+  if (t && !$('#air').value.trim()) $('#air').value = t; ditAir(`${t ? '' : `${NOM_J[l.s]} n’a pas répondu : écris le titre. `}Lien ${NOM_J[l.s]} gardé. <button type="button" class="lien" data-a="airnon">L’enlever</button>`); if (!t) $('#air').focus({ preventScroll: true }); };
+app.addEventListener('input', (e) => { if (e.target.id === 'air') litAir(e.target.value); });
+app.addEventListener('keydown', (e) => { if (e.target.id === 'air' && e.key === 'Enter') { e.preventDefault(); e.target.blur(); } });
+const ACTIONS_AIR = {
+  son: () => { const f = $('.feuille2'); if (!f) return; airPret = airAttend = null; f.classList.add('avecair'); f.querySelector('h2').textContent = `Une musique pour ${GENS[autreQue(enBas())][0]}`; f.querySelector('.photo').insertAdjacentHTML('beforebegin', blocAir()); f.insertAdjacentHTML('beforeend', piedAir()); $('.offrir').scrollTop = 0; if (!calme()) joue(f.querySelector('.blocair'), [{ transform: 'translateY(-14px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 240, easing: DOUX, fill: 'none' }); $('.ligneair button').focus({ preventScroll: true }); place2(); },
+  sonnon: () => { const f = $('.feuille2'); if (!f) return; airPret = airAttend = null; f.classList.remove('avecair'); f.querySelector('h2').textContent = `Pour ${GENS[autreQue(enBas())][0]}`; f.querySelector('.blocair')?.remove(); f.querySelector('.piedair')?.remove(); place2(); },
+  colleair: async () => { let x = ''; try { x = (await navigator.clipboard.readText()).trim(); } catch {} const e = $('#air'); if (!e) return; if (!x) return e.focus(); e.value = x.slice(0, 400); if (/https?:\/\//i.test(x)) await litAir(x); else { airPret = null; e.value = x.replace(/\s+/g, ' ').slice(0, AIR_MAX); ditAir(''); } },
+  airnon: () => { airPret = airAttend = null; ditAir('Un lien YouTube ou Spotify.'); },
+  envoieair: async () => { if (anime || envoieAir) return; envoieAir = 1; try { if (airAttend) await airAttend; await 0; const e = $('#air'); if (!e) return; const t = /https?:\/\//i.test(e.value) ? '' : e.value, s = netSon({ t, u: airPret?.u }); if (!s) { ditAir(airPret ? 'Il manque le titre.' : 'Colle un lien ou écris un titre.'); return e.focus(); } airPret = airAttend = null; await offre('patte', s); } finally { envoieAir = 0; } } };
+let envoieAir = 0;
+
 /* ---------- Le frigo vivant : sa couleur, ses reflets, les attentions qu'on s'envoie, et l'année rangée dedans. ---------- */
 /* [nom, porte, ombre, reflet, texte] */
 const FRIGOS = [['Corail', '#FF8263', '#E0603F', '#FFB39D', '#1B1A21'], ['Tomate', '#D93A29', '#A5281C', '#F0705E', '#FFFFFF'], ['Beurre', '#FACB4B', '#DDA42A', '#FFE79E', '#1B1A21'], ['Menthe', '#3FC1A0', '#249C7E', '#8FE3CD', '#1B1A21'], ['Ciel', '#6DBEE8', '#439BCB', '#B4E0F7', '#1B1A21'], ['Lilas', '#A995E6', '#8570CC', '#D3C7F7', '#1B1A21']];
@@ -1271,7 +1344,7 @@ const PATTE = (k) => { const [c, o] = poil(k); return EL(0, 12, 19, 16, c) + P('
 const ATTENTIONS = {
   bisou: ['Bisou', () => LEVRES, 'Bisou ! Bisou !'], calin: ['Câlin', () => en(-17, 33, .56, loupDos('G'), 5) + `<g transform="translate(17 33) rotate(-5) scale(-.56 .56)">${loupDos('I')}</g>` + en(0, -36, .32, DESSINS.coeur), 'Câlin ! Câlin !'],
   patte: ['Coucou', PATTE, 'Toc toc !'], fleur: ['Fleurs', () => en(-12, 34, .86, M.tulipe(), -14) + en(12, 34, .86, M.lavande(), 14) + en(0, 35, .98, M.iris()), 'Snif snif !'] };
-const dessinAtt = (a) => (NOUVELLES[a.quoi] ?? ATTENTIONS[a.quoi] ?? ATTENTIONS.bisou)[1](a.de);
+const dessinAtt = (a) => (NOUVELLES[a.quoi] ?? ATT(a))[1](a.de);
 const jourDe = (x) => 'Le ' + new Date(x).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 /* ---- Les photos : réduites dans le téléphone avant tout le reste, ce qui enlève aussi le lieu et la date ; rangées à part de la liste ---- */
 const DECHANGE = (c) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">${c}</svg>`);
@@ -1293,13 +1366,13 @@ app.addEventListener('input', (e) => { if (e.target.id !== 'doux') return; haut(
 app.addEventListener('keydown', (e) => { if (e.target.id === 'doux' && e.key === 'Enter') { e.preventDefault(); e.target.blur(); } });
 /* offrir : une touche suffit. Le petit mot et la photo sont facultatifs. */
 const vueOffrir = () => { photoPrete = null; const o = autreQue(enBas()), e = document.createElement('div'); e.className = 'offrir'; e.setAttribute('role', 'dialog'); e.setAttribute('aria-label', `Une attention pour ${GENS[o][0]}`);
-  e.innerHTML = `<div class="feuille2"><button type="button" class="ferme2" data-a="offrirnon" aria-label="Fermer">${croix}</button><h2>Pour ${GENS[o][0]}</h2><div class="photo">${boutonPhoto()}</div><label for="doux">Un petit mot, si tu veux</label><textarea id="doux" maxlength="${MOT_MAX}" rows="2" autocomplete="off" enterkeyhint="done"></textarea><small class="reste" aria-live="polite"></small><p class="avec">Et l’envoyer avec</p><div class="choix">${Object.entries(ATTENTIONS).map(([k, [n, d]]) => `<button type="button" data-offre="${k}">${AIMANT(d(enBas()))}<b>${n}</b></button>`).join('')}</div></div>`;
+  e.innerHTML = `<div class="feuille2"><button type="button" class="ferme2" data-a="offrirnon" aria-label="Fermer">${croix}</button><h2>Pour ${GENS[o][0]}</h2><div class="photo">${boutonPhoto()}</div><label for="doux">Un petit mot, si tu veux</label><textarea id="doux" maxlength="${MOT_MAX}" rows="2" autocomplete="off" enterkeyhint="done"></textarea><small class="reste" aria-live="polite"></small><p class="avec">Et l’envoyer avec</p><div class="choix">${Object.entries(ATTENTIONS).map(([k, [n, d]]) => `<button type="button" data-offre="${k}">${AIMANT(d(enBas()))}<b>${n}</b></button>`).join('')}<button type="button" class="tuileair" data-a="son">${AIMANT(NOTE_A)}<b>Une musique</b></button></div></div>`;
   $('.table').append(e); e.addEventListener('click', (v) => { if (v.target === e) ACTIONS.offrirnon(); }); if (!calme()) { joue(e, [{ opacity: 0 }, { opacity: 1 }], { duration: 160, fill: 'none' }); joue(e.firstElementChild, [{ transform: 'translateY(-60px) rotate(-3deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 340, easing: DOUX, fill: 'none' }); } e.querySelector('[data-offre]').focus({ preventScroll: true }); place2(); };
 /* Brushbuddy monte la coller sur la porte */
 const colleAtt = async (id) => { const t = $('.table.frigo'), e = $(`.aimant[data-aimant="a${id}"]`); if (!t || !e || calme()) return; anime++; try { const ps = t.querySelectorAll('.porte'); ps.forEach((p) => { p.style.overflow = 'visible'; }); e.closest('.porte').style.zIndex = 5; e.style.zIndex = 9; await accroche(t, e, false); ps.forEach((p) => { p.style.overflow = ''; p.style.zIndex = ''; }); e.style.zIndex = ''; } finally { anime--; } };
-const offre = async (k) => { const o = autreQue(enBas()), a = { id: Date.now(), de: enBas(), quoi: k, mot: ($('#doux')?.value ?? '').replace(/\s+/g, ' ').trim(), quand: new Date().toISOString(), vu: false }; document.activeElement?.blur?.(); if (photoPrete) { a.photo = 'p' + a.id; PHOTOS.set(a.photo, photoPrete); const src = photoPrete; coffre('readwrite', (s) => s.put(src, a.photo)); photoPrete = null; } attentions.push(a); gardeAtt(); $('.offrir')?.remove(); dessine(); await colleAtt(a.id); ensemble.dit(o); if ($('.table.frigo')) dessine(); };
-const loupeAtt = (a) => { const e = document.createElement('div'), moi = a.de === enBas(), k = 'a' + a.id, la = porte.sur(k), rend = (c) => `<button type="button" class="${c}" data-a="offrir">En rendre un</button>`; e.className = 'loupe deatt' + (photoDe(a) ? ' avecphoto' : ''); e.innerHTML = `${photoDe(a) ? `<div class="grandepola">${POLA(photoDe(a), AIMANT(dessinAtt(a)), a.mot)}</div>` : AIMANT(dessinAtt(a)) + (a.mot ? `<blockquote>« ${h(a.mot)} »</blockquote>` : '')}<small>${ATTENTIONS[a.quoi][0]} ${moi ? 'de toi' : a.de === 'I' ? 'd’Iris' : 'de Gabriel'}. ${jourDe(a.quand)}.</small><div class="commandes2">${moi ? boutonRange(k) : la ? boutonRange(k, 'creux') + rend('plein') : rend('creux') + boutonRange(k)}</div>${moi && !la ? '<button type="button" class="jette" data-a="enleveatt">Supprimer pour toujours</button>' : ''}`;
-  $('.table').append(e); e.addEventListener('click', (v) => { const b = v.target.closest('button'); if (b?.dataset.a === 'enleveatt') { if (!b.dataset.sur) { b.dataset.sur = 1; b.textContent = `Oui, supprimer chez nous deux`; return; } jettePhoto(a.photo); attentions = attentions.filter((x) => x.id !== a.id); gardeAtt(); dessine(); } e.remove(); place2(); }); if (!calme()) { joue(e, [{ opacity: 0 }, { opacity: 1 }], { duration: 160, fill: 'none' }); joue(e.firstElementChild, [{ transform: 'scale(.4) rotate(-14deg)' }, { transform: 'none' }], { duration: 380, easing: REBOND, fill: 'none' }); } };
+const offre = async (k, son = null) => { const o = autreQue(enBas()), a = { id: Date.now(), de: enBas(), quoi: k, mot: ($('#doux')?.value ?? '').replace(/\s+/g, ' ').trim(), quand: new Date().toISOString(), vu: false, ...(son ? { son } : {}) }; document.activeElement?.blur?.(); if (photoPrete) { a.photo = 'p' + a.id; PHOTOS.set(a.photo, photoPrete); const src = photoPrete; coffre('readwrite', (s) => s.put(src, a.photo)); photoPrete = null; } attentions.push(a); gardeAtt(); $('.offrir')?.remove(); dessine(); await colleAtt(a.id); ensemble.dit(o); if ($('.table.frigo')) dessine(); };
+const loupeAtt = (a) => { const e = document.createElement('div'), moi = a.de === enBas(), k = 'a' + a.id, la = porte.sur(k), rend = (c) => `<button type="button" class="${c}" data-a="offrir">En rendre un${a.son ? 'e' : ''}</button>`; e.className = 'loupe deatt' + (photoDe(a) ? ' avecphoto' : '') + (a.son ? ' sonne' : ''); e.innerHTML = `${photoDe(a) ? `<div class="grandepola">${POLA(photoDe(a), AIMANT(dessinAtt(a)), a.mot)}</div>` : AIMANT(dessinAtt(a)) + (a.mot && !a.son ? `<blockquote>« ${h(a.mot)} »</blockquote>` : '')}${a.son ? vueAir(a) : ''}<small>${ATT(a)[0]} ${moi ? 'de toi' : a.de === 'I' ? 'd’Iris' : 'de Gabriel'}. ${jourDe(a.quand)}.</small>${a.son ? ecouteAir(a.son) : ''}<div class="commandes2">${moi ? boutonRange(k) : la ? boutonRange(k, 'creux') + rend('plein') : rend('creux') + boutonRange(k)}</div>${moi && !la ? '<button type="button" class="jette" data-a="enleveatt">Supprimer pour toujours</button>' : ''}`;
+  $('.table').append(e); e.addEventListener('click', (v) => { if (v.target.closest('a')) return; const b = v.target.closest('button'); if (b?.dataset.a === 'enleveatt') { if (!b.dataset.sur) { b.dataset.sur = 1; b.textContent = `Oui, supprimer chez nous deux`; return; } jettePhoto(a.photo); attentions = attentions.filter((x) => x.id !== a.id); gardeAtt(); dessine(); } e.remove(); place2(); }); if (!calme()) { joue(e, [{ opacity: 0 }, { opacity: 1 }], { duration: 160, fill: 'none' }); joue(e.firstElementChild, [{ transform: 'scale(.4) rotate(-14deg)' }, { transform: 'none' }], { duration: 380, easing: REBOND, fill: 'none' }); } };
 
 /* ---- L'année, dans le frigo. Chaque page se calcule avec ce qui existe vraiment ; s'il manque une date ou une note, elle n'en parle pas. ---- */
 const jourFr = (x) => { const [j, m, a] = String(x ?? '').split('/').map(Number); return a ? new Date(a, m - 1, j) : null; };
@@ -1454,7 +1527,7 @@ const porte = (() => {
   /* ---- le tiroir ---- */
   const TRIS = { att: 'Attentions', cuisine: 'Cuisine', films: 'Films', voyages: 'Voyages', chitchat: 'Journal', todo: 'À faire' }, genre = (x) => (x.a ? 'att' : x.s.cat);
   const mois = (t) => { if (!t) return 'Avant'; const d = new Date(t), m = d.toLocaleDateString('fr-FR', { month: 'long', ...(d.getFullYear() !== new Date().getFullYear() ? { year: 'numeric' } : {}) }); return m[0].toUpperCase() + m.slice(1); };
-  const petitAimant = ({ k, a, s }) => { const ph = a && photoDe(a); return `<button type="button" class="range${ph ? ' photo3' : ''}" data-aimant="${k}" aria-label="${a ? `${ATTENTIONS[a.quoi][0]} de ${GENS[a.de][0]}${a.mot ? ', ' + h(a.mot) : ''}` : h(s.text)}">${ph ? POLA(ph, AIMANT(dessinAtt(a))) : AIMANT(a ? dessinAtt(a) : dessinDe(s))}${a ? (a.mot ? `<span class="doux">${h(debut(a.mot, 24))}</span>` : '') : `<span class="dymo">${h(court(s.text))}</span>`}</button>`; };
+  const petitAimant = ({ k, a, s }) => { const ph = a && photoDe(a); return `<button type="button" class="range${ph ? ' photo3' : ''}" data-aimant="${k}" aria-label="${a ? `${ATT(a)[0]} de ${GENS[a.de][0]}${a.son ? ', ' + h(a.son.t) : ''}${a.mot ? ', ' + h(a.mot) : ''}` : h(s.text)}">${ph ? POLA(ph, AIMANT(dessinAtt(a))) : AIMANT(a ? dessinAtt(a) : dessinDe(s))}${a ? (a.son ? etiqAir(a.son, 1) : a.mot ? `<span class="doux">${h(debut(a.mot, 24))}</span>` : '') : `<span class="dymo">${h(court(s.text))}</span>`}</button>`; };
   const contenu = () => { const xs = dedans(), la = Object.keys(TRIS).filter((g) => xs.some((x) => genre(x) === g)), tri = la.includes(table.tri) ? table.tri : 'tout', M = new Map(); xs.filter((x) => tri === 'tout' || genre(x) === tri).forEach((x) => { const m = mois(x.t); M.set(m, [...(M.get(m) ?? []), x]); });
     return `${la.length > 1 ? `<div class="tris" role="group" aria-label="Trier">${[['tout', 'Tout'], ...la.map((g) => [g, TRIS[g]])].map(([g, n]) => `<button type="button" data-tiri="${g}" aria-pressed="${g === tri}">${n}</button>`).join('')}</div>` : ''}<div class="fondtir">${[...M].map(([m, l]) => `<section><h2>${m}</h2><div>${l.map(petitAimant).join('')}</div></section>`).join('') || '<p>Le tiroir est vide. Chaque chose faite y laissera un aimant.</p>'}</div>`; };
   const FACE = '<i class="an"></i><span>Les aimants</span>';
@@ -1483,8 +1556,10 @@ app.addEventListener('click', (ev) => { if (table?.tiroir && !anime && !bouge &&
    À CHAQUE NOUVELLE VERSION : ajouter 1 à NUMERO et écrire ses pages, avec v = son numéro (une page courte par nouveauté).
    On montre la dernière version ; celles d'avant aussi, à qui ne les a pas encore vues. Effacer les pages vieilles de deux ou trois versions.
    Une page : ecran et va() = où il emmène, d = le dessin dans le cercle, t et p = le titre et le petit texte, dit = ce que crie Brushbuddy, fx = où il s'assoit, cible = ce qu'on entoure. */
-const NUMERO = 3;
+const NUMERO = 4;
 const DESSINS_N = {
+  partage: () => R(27, 40, 46, 42, '#fff', 8) + R(27, 40, 46, 42, 'none', 8).replace('/>', ' stroke="#1B1A21" stroke-width="4"/>') + L('M50 62V20M36 33L50 18L64 33', '#0A58B8', 6),
+  air: () => en(50, 48, .92, NOTE_A),
   mot: () => en(50, 50, 1, R(-27, -20, 54, 44, '#fff', 2) + L('M-19-4H19M-19 6H13', '#1B1A21', 3.6) + L('M-19 16H-3', '#8C88A3', 3.6), -4) + en(50, 27, .34, LEVRES),
   cadeau: () => R(27, 46, 46, 33, '#CF3527', 3) + R(23, 37, 54, 12, '#E8443F', 3) + R(45, 37, 10, 42, '#F7C844') + P('M50 37C40 37 31 31 35 25C39 20 48 27 50 37Z', '#F7C844') + P('M50 37C60 37 69 31 65 25C61 20 52 27 50 37Z', '#D9A32B'),
   tiroir: () => R(29, 15, 42, 48, '#FF8263', 5) + R(29, 31, 42, 3, '#1B1A21') + R(63, 20, 3.4, 8, '#FFF3DF', 1.7) + R(63, 38, 3.4, 12, '#FFF3DF', 1.7) + R(27, 57, 46, 13, '#E4F1F6', 2) + en(38, 60, .2, DESSINS.coeur) + en(50, 59, .2, DESSINS.etoile) + en(62, 60, .2, DESSINS.citron) + R(23, 67, 54, 16, '#E0603F', 4) + R(42, 72, 16, 4, '#FFF3DF', 2),
@@ -1492,8 +1567,9 @@ const DESSINS_N = {
   notif: () => R(34, 15, 32, 70, '#1B1A21', 7) + R(37, 20, 26, 60, '#8FA9B8', 4) + R(22, 30, 56, 19, '#fff', 6) + en(33, 39.500, .26, LEVRES) + R(44, 35, 26, 3.400, '#1B1A21', 1.700) + R(44, 41.500, 18, 3.400, '#8C88A3', 1.700) };
 const PAGES_N = () => { const o = GENS[autreQue(enBas())][0], oui = !!range('liste-notifs')?.oui, S = ['vsuite', 'Suivant'], vu = Math.min(regl.nouv ?? 0, NUMERO - 1), l = [
   { ecran: 'liste', d: DESSINS_N.cadeau(), t: 'Du nouveau', p: 'Voici ce qui a changé dans la dernière version.', b: ['vsuite', 'Montre-moi'], dit: 'Nouveau ! Nouveau !', fx: .82 },
+  { v: 4, ecran: 'deux', va: () => { table = { etape: 'frigo', tour: enBas(), vus: [] }; }, d: DESSINS_N.air(), t: 'Une musique', p: `Dans « Pour ${o} », colle un lien YouTube ou Spotify. Chacun l’écoute dans son appli.`, dit: 'La la la !', fx: .8 },
+  { v: 4, ecran: 'reglages', va: () => { volet = 'partage'; }, d: DESSINS_N.partage(), t: 'Le menu Partager', p: 'Une vidéo, une musique, un lien : Partager, puis Liste. À installer une fois, ici.', dit: 'Hop ! Hop !', fx: .8, cible: ['[data-volet=partage]'] },
   { v: 3, ecran: 'reglages', va: () => { volet = 'loups'; }, d: DESSINS_N.loup(), t: 'La panoplie', p: `Ton loup porte jusqu’à quatre choses : tête, cou, dos, pattes et queue. ${o} le voit se changer.`, dit: 'Aouuuh !', fx: .66, cible: ['[data-volet=loups]'] },
-  { v: 2, ecran: 'deux', va: () => { table = { etape: 'frigo', tour: enBas(), vus: [] }; }, d: DESSINS_N.mot(), t: 'Des mots plus longs', p: 'Tes petits mots peuvent être deux fois plus longs. La porte montre le début : touche l’aimant pour lire la suite.', dit: 'Bla ! Bla ! Bla !', fx: .8 },
   { v: 1, ecran: 'deux', va: () => { table = { etape: 'frigo', tour: enBas(), vus: [] }; }, apres: () => porte.bascule(), d: DESSINS_N.tiroir(), t: 'Le tiroir à aimants', p: `Touche un aimant pour le ranger, ou pour le remettre sur la porte. ${o} a le même frigo que toi.`, dit: 'Cling ! Cling !', fx: .8 },
   { v: 1, ecran: 'reglages', va: () => { volet = 'tel'; }, d: DESSINS_N.notif(), t: 'Les notifications', p: `Bisou, proposition, ajout : ton téléphone te prévient. ${oui ? 'Coupe ici ce que tu ne veux pas.' : '<span style="white-space:nowrap">Active-les</span> ici.'}`, dit: 'Dring ! Dring !', fx: .84, cible: ['[data-volet=tel]'] }].filter((p) => !p.v || p.v > vu); return l.map((p, i) => ({ ...p, b: p.b ?? (i < l.length - 1 ? S : ['vfinN', 'D’accord']) })); };
 
@@ -1622,6 +1698,7 @@ const coins = () => {
   if (table?.etape === 'boite') return null;
   if (choix || guideR) { const f = (fx, pose, o) => ({ pose, ...o, at: () => { const e = $('.feuille3'); return e && [e.offsetWidth * fx, e.offsetTop + 6]; } }); return [f(.7, 'bras', { t: 78 }), f(.3, 'chapeau', { t: 74, sens: -1 })]; }
   if ($('.loupe.avecphoto')) return [assisSur('.grandepola', .92, 8, 'bras', { t: 78 }), assisSur('.grandepola', .06, 14, 'chapeau', { t: 72, sens: -1 })];
+  if ($('.loupe.sonne')) return [{ pose: 'bras', t: 72, at: () => { const r = boite2($('.loupe.sonne>svg')); return r && [r.l + r.w * .66, r.t + r.h * .2 + 6]; } }]; /* assis sur la note */
   if ($('.loupe.deatt')) return [assisSur('.loupe .plein', .8, 7, 'bras', { t: 78 })];
   if ($('.loupe')) return [assisSur('.loupe .objet', .84, 6, 'bras', { t: 88 })];
   if (table?.etape === 'frigo') { if ($('.offrir')) return [{ pose: 'bras', t: 78, at: () => { const r = boite2($('.feuille2')); return r && [r.l + r.w * .7, r.t < 80 ? r.b + 70 : r.t + 7]; } }]; if (table.tiroir) return [assisSur('.casier', .86, 5, 'chapeau', { t: 72 }), assisSur('.casier', .14, 5, 'chapeau', { t: 72, sens: -1 })]; const ouvre = { dit: 'Ouvre ! Ouvre !', fait: 'data-a="ouvre"' }; return [assisSur('.grandeporte', .82, 5, 'chapeau', { t: 74 }), assisSur('.grandeporte', .13, 5, 'chapeau', { t: 74, sens: -1 }), assisSur('.tirette', .84, 5, 'bras', { t: 80, dit: 'Cling ! Cling !', fait: 'data-a="tiroir"', long: 1 }), { pose: 'grimpe', t: 96, ...ouvre, long: 1, at: () => { const r = boite2($('.grandeporte .poignee')); return r && [r.l + r.w / 2 - 3, Math.min(r.b - 6, r.t + 92)]; } }]; }
@@ -1629,7 +1706,7 @@ const coins = () => {
   if (table) { if (table.note) return [assisSur('.pagemot .objet', .84, 8, 'ecrit', { t: 86 })];
     const p = versHaut() ? { pose: 'chapeau', rot: 180, t: 76, at: () => { const r = boite2($('.tourne .dessus')); return r && [r.l + r.w * .2, r.b - 5]; } } : cadre() === 'cuisine' ? { pose: 'chapeau', t: 68, at: () => { const r = boite2($('.tourne .dbas')); return r && [r.l + r.w * .905, r.t + r.h * .64]; } } : assisSur('.tourne .dessus', .8, 6, 'chapeau', { t: 76, dit: CRIS[cadre()] }); if (versHaut()) return [p]; if ($('.sous')) { const lit = () => ({ pose: 'chapeau', t: 78, lit: 1, at: ptLit }); return [...($('.salle') ? [p, lit()] : [lit(), p]), lit(), ...($('.commandes .creux') ? [assisSur('.commandes .creux', .14, 8, 'chapeau', { t: 66, sens: -1, dit: 'Autre ! Autre !', fait: 'data-a="tautre"' })] : [])]; }
     return [p, assisSur('.commandes .plein', .86, 8, 'bras', { t: 70 }), ...($('.commandes .creux') ? [assisSur('.commandes .creux', .14, 8, 'chapeau', { t: 66, sens: -1, dit: 'Autre ! Autre !', fait: 'data-a="tautre"' })] : [])]; }
-  if (recus().length && !table && !courant() && !voirNeuf && ['liste', 'deux'].includes(ecran)) { const a = recus().at(-1); return [{ pose: 'bras', t: 104, porte: a, dit: (NOUVELLES[a.quoi] ?? ATTENTIONS[a.quoi])[2], fait: 'data-a="recoit"', at: () => { const m = $('#menu'); return m && [app.clientWidth * .32, boite2(m).t + 8]; } }]; }
+  if (recus().length && !table && !courant() && !voirNeuf && ['liste', 'deux'].includes(ecran)) { const a = recus().at(-1); return [{ pose: 'bras', t: 104, porte: a, dit: (NOUVELLES[a.quoi] ?? ATT(a))[2], fait: 'data-a="recoit"', at: () => { const m = $('#menu'); return m && [app.clientWidth * .32, boite2(m).t + 8]; } }]; }
   if ($('#mot')) return [assisSur('#mot', $('#mot button') ? .5 : .84, 8, 'bras', { t: 76 })];
   if (courant() || voirNeuf) return brouillon ? [enTete(.86, /^Je cherche/.test(lienDit) && !brouillon.text.trim() ? 'attend' : 'ecrit')] : voirNeuf ? [enTete(.86, 'bras')] : [enTete(.47, 'chapeau')];
   const M = surMenu();
@@ -1809,7 +1886,7 @@ const notifs = (() => {
   const videAjouts = () => { clearTimeout(calme2); const d = R(); if (!d.file.length) return; const l = d.file.filter((id) => Date.now() - id < JOUR).map(sujetDe).filter(Boolean); note({ file: [], dits: [...d.dits, ...d.file.map((id) => 's' + id)].slice(-200) }); if (!l.length) return;
     const t = l.map((s) => s.text); previens('ajout', 'l' + l.map((s) => s.id).join('-'), l.length > 1 ? `a ajouté ${l.length} sujets` : `a ajouté un sujet dans ${LISTES[l[0].cat][0]}`, t.length > 1 ? `${t.slice(0, -1).join(', ')} et ${t.at(-1)}` : t[0]); };
   addEventListener('visibilitychange', () => { if (document.hidden) videAjouts(); });
-  return { bloc: () => `<div id="notifs">${corps()}</div>`, active, bascule, veille, part, previens, ajouts, poste, tel: () => R().tel };
+  return { bloc: () => `<div id="notifs">${corps()}</div>`, active, bascule, veille, part, previens, ajouts, poste, tel: () => R().tel, /* déjà annoncé par la fonction : ne pas le redire */ tu: (l) => l.length && note({ dits: [...R().dits, ...l].slice(-200) }) };
 })();
 /* chacun habille son loup : le changement part vers l'autre téléphone */
 const loupChange = (k) => { regl['mLoup' + k] = Date.now(); COURRIER.loups(700); };
@@ -1851,11 +1928,11 @@ const ensemble = (() => {
   const GENRE = 'liste-a-deux', LIGNE = 2, ALBUM = 3, MAXPHOTOS = 12, RELANCE = 15000;
   const m = { sup: [], bien: [], ...range('liste-ensemble') }, range2b = () => range('liste-ensemble', { sup: m.sup, bien: m.bien });
   let occupe = false, encore = false, attente, relire, enPanne = false, enPlus = false, aVoir = false, connus = new Set(attentions.map((a) => a.id)), dernier2 = prop && { id: prop.id, j: JSON.stringify([prop.ids, prop.tenus, prop.rep]) };
-  const net = (a) => ({ id: a.id, de: a.de, quoi: a.quoi, mot: a.mot ?? '', quand: a.quand, vu: !!a.vu, ...(a.photo ? { photo: a.photo } : {}) });
+  const net = (a) => ({ id: a.id, de: a.de, quoi: a.quoi, mot: a.mot ?? '', quand: a.quand, vu: !!a.vu, ...(a.photo ? { photo: a.photo } : {}), ...(netSon(a.son) ? { son: netSon(a.son) } : {}) });
   const netP = (p) => (p ? { id: p.id, m: p.m ?? p.id, de: p.de, ids: p.ids ?? [], quand: p.quand, vu: !!p.vu, rep: p.rep ?? null, su: !!p.su, tenus: p.tenus ?? [] } : null);
   const reunitP = (a, b) => { if (!a || !b) return a ?? b; if (a.id !== b.id) return a.id > b.id ? a : b; const n = b.m > a.m ? b : a; return { ...n, vu: a.vu || b.vu, su: a.su || b.su, rep: a.rep ?? b.rep }; };
   const reunit = (eux) => { const sup = [...new Set([...eux.sup, ...m.sup])].sort((a, b) => a - b).slice(-300), non = new Set(sup), l = new Map();
-    for (const a of [...eux.att, ...attentions].map(net)) { if (non.has(a.id)) continue; const d = l.get(a.id); l.set(a.id, d ? { ...d, vu: d.vu || a.vu } : a); }
+    for (const a of [...eux.att, ...attentions].map(net)) { if (non.has(a.id)) continue; const d = l.get(a.id); l.set(a.id, d ? { ...d, vu: d.vu || a.vu, ...(d.son ?? a.son ? { son: d.son ?? a.son } : {}) } : a); } /* une ancienne version efface « son » en réécrivant : celui qui l'a encore le remet */
     return { genre: GENRE, att: [...l.values()].sort((a, b) => a.id - b.id).slice(-500), sup, prop: reunitP(netP(eux.prop), netP(prop)) }; };
   const ligne = async (id) => { const { data: l, error } = await db.from('Liste').select().eq('id', id).maybeSingle(); if (error) throw error; if (!l) return null; if (l.data && !(typeof l.data === 'object' && !Object.keys(l.data).length)) throw Error('ligne occupée'); try { const x = JSON.parse(l.subtitle || 'null'); if (x && x.genre !== GENRE) throw 0; return x; } catch { throw Error('ligne occupée'); } };
   const ecrit = async (id, x) => { if (id === 1) throw Error('jamais la liste'); const { error } = await db.from('Liste').upsert({ id, data: false, subtitle: JSON.stringify(x) }); if (error) throw error; };
@@ -1886,7 +1963,7 @@ const ensemble = (() => {
     prop: () => { if (prop) { if (dernier2 && prop.id !== dernier2.id && prop.id <= dernier2.id) prop.id = dernier2.id + 1; if (prop.id !== dernier2?.id || JSON.stringify([prop.ids, prop.tenus, prop.rep]) !== dernier2.j) prop.m = Date.now(); } noteP(); range('liste-proposition', prop); bientot(); },
     /* on ne promet que ce qui est vraiment parti */
     dit: async (o) => { if (ESSAI) return mot({ mot: 'C’est un test, rien n’est parti' }); const t0 = Date.now(); await new Promise((r) => setTimeout(r, 60)); while (occupe && Date.now() - t0 < 5000) await new Promise((r) => setTimeout(r, 60)); const ok = !occupe && !enPanne; if (!ok) enPlus = true; mot({ mot: ok ? `${GENS[o][0]} le verra en ouvrant l’appli` : 'Pas encore envoyé, ça partira tout seul' }); },
-    signal: (p) => { const n = p?.new?.id ?? p?.old?.id ?? 0; if (n === 4 || !n) quatre.bientot(); if (n !== 1 && n !== 4) bientot(); } };
+    signal: (p) => { const n = p?.new?.id ?? p?.old?.id ?? 0; if (n === 4 || !n) quatre.bientot(); if (n >= depot.SEUIL) return depot.passe(); if (n !== 1 && n !== 4) bientot(); } };
 })();
 /* un lien arrivé du raccourci avant la connexion : il attend, puis se range */
 const lienGarde2 = () => { const g = range('liste-lien'); if (g) { range('liste-lien', null); arrive(g); } };
@@ -1918,8 +1995,53 @@ const ACTIONS_COURRIER = { notifessai: async () => { try { const r = await COURR
 /* après un envoi réussi : ce que l'autre ne savait pas encore, et qui vient de moi */
 const PHRASES_N = { bisou: 't’envoie un bisou', calin: 't’envoie un câlin', patte: 'te fait coucou', fleur: 't’envoie des fleurs' };
 const annonce2 = (eux, t) => { const moi = enBas(), la = new Set(eux.att.map((a) => a.id)), frais = (x) => Date.now() - x < 864e5, p = t.prop, e = eux.prop, noms = () => restants(p.ids).map((s) => s.text).join(', ');
-  for (const a of t.att) if (a.de === moi && !la.has(a.id) && frais(new Date(a.quand))) notifs.previens('deux', 'a' + a.id, PHRASES_N[a.quoi] ?? PHRASES_N.bisou, a.mot || (a.photo ? 'Avec une photo' : ''));
+  for (const a of t.att) if (a.de === moi && !la.has(a.id) && frais(new Date(a.quand))) notifs.previens('deux', 'a' + a.id, a.son ? 'te propose une musique' : PHRASES_N[a.quoi] ?? PHRASES_N.bisou, a.son?.t || a.mot || (a.photo ? 'Avec une photo' : ''));
   if (!p?.ids.length || !frais(p.m)) return; if (p.de === moi && !p.rep && e?.id !== p.id) notifs.previens('prop', 'p' + p.id, restants(p.ids).some(pourSoir) ? 'te propose une soirée' : 'te propose une idée', noms()); if (p.de !== moi && p.rep === 'oui' && !(e?.id === p.id && e.rep)) notifs.previens('prop', 'r' + p.id, 'a dit oui', noms()); };
+
+/* ---------- Le menu Partager de l'iPhone : les liens arrivent sans ouvrir l'appli ----------
+   Le raccourci envoie le lien à la fonction Supabase « smart-worker » (prevenir.ts), avec une clé personnelle fabriquée ici.
+   Elle pose une ligne par lien, au-delà de 1000, avec « data » à false comme les autres. Le premier téléphone ouvert range le lien,
+   puis efface la ligne. Si les deux le font en même temps, l'identité du sujet est la même : il n'y en a qu'un.
+   Celui qui a partagé passe d'abord ; l'autre attend cinq secondes, sinon il remettrait un sujet aussitôt supprimé.
+   Ligne 5 : les empreintes des clés, jamais les clés. */
+const depot = (() => {
+  const LIGNE = 5, SEUIL = 1000, GENRE = 'liste-a-deux', RECUL = 5000; let guet, occupe = false, encore = false, etat = 'attend';
+  const lettres = (b) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const ici = () => { const d = range('liste-depot'); return d?.cle && d.qui === enBas() ? d.cle : ''; };
+  const adresse = (ou) => (etat === 'ok' && ici() ? `${SUPABASE_URL}/functions/v1/smart-worker?cle=${ici()}&ou=${ou}&lien=` : '');
+  /* la clé de cette personne sur ce téléphone, connue de la base ; puis on demande à la fonction si elle est prête */
+  const prepare = async () => { if (ESSAI || !db || cnx) { etat = 'non'; return; } etat = 'attend';
+    try { const moi = enBas(), cle = ici() || lettres(crypto.getRandomValues(new Uint8Array(24))), e = lettres(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(cle))); let la = false;
+      for (let n = 0; n < 4 && !la; n++) { const l = await ensemble.ligne(LIGNE), c = { G: [], I: [], ...l?.cles }; if (c[moi].includes(e)) la = true; else await ensemble.ecrit(LIGNE, { genre: GENRE, cles: { ...c, [moi]: [...c[moi], e].slice(-3) } }); }
+      if (!la) throw 0; range('liste-depot', { cle, qui: moi });
+      const r = await fetch(`${SUPABASE_URL}/functions/v1/smart-worker?cle=${cle}&ou=essai&lien=`, { signal: AbortSignal.timeout(9000), credentials: 'omit' }); etat = r.status === 400 ? 'ok' : 'non';
+    } catch { etat = 'non'; } };
+  /* un lien sans titre : les mots de son adresse, sinon le nom du site */
+  const motsDe = (u) => { let m = ''; try { m = decodeURIComponent(new URL(u).pathname).split('/').filter(Boolean).pop() ?? ''; } catch {} m = m.replace(/\.\w{2,5}$/, '').replace(/[-_+]+/g, ' ').replace(/\b[\da-f]{5,}\b/gi, '').replace(/\s+/g, ' ').trim(); return !siteDe(u)[0].includes('Instagram') && m.split(' ').filter((x) => /^\p{L}{2,}$/u.test(x)).length > 1 ? m[0].toUpperCase() + m.slice(1) : ''; };
+  const ouRanger = (t, video) => { const c = devineLien(t); return c === 'films' && !video && !DEVINE.some(([k, r]) => k === 'films' && r.test(nu(t))) ? 'todo' : c; };
+  const bon = (l) => l && GENS[l.de] && l.t > 1.7e12 && l.t < Date.now() + 864e5 && lienSeul(String(l.u ?? ''));
+  const range4 = (l) => { const moi = enBas(), neufs = [], airs = []; let deja = null;
+    for (const x of l) { const u = lienSeul(x.u), air = x.ou === 'frigo' && airDe(u);
+      if (air) { if (!attentions.some((a) => a.id === x.t)) airs.push({ id: x.t, de: x.de, quoi: 'patte', mot: '', son: netSon({ t: netAir(air.s, String(x.titre ?? ''), String(x.auteur ?? '')) || 'Une musique', u: air.u }), quand: new Date(x.t).toISOString(), vu: false }); continue; }
+      const d = sujets.find((s) => s.id === x.t || (!s.done && lienDe(s) === u)) ?? neufs.find((s) => lienDe(s) === u); if (d) { if (x.de === moi) deja = d; continue; }
+      const t = x.titre ? netTitre(String(x.titre)) : motsDe(u), s = { ...S(x.t, 'todo', t || siteDe(u)[0], u, x.de === 'G', x.de === 'I'), par: x.de }; range2(s, t ? ouRanger(t, siteDe(u)[2]) : 'todo'); neufs.unshift(s); }
+    /* la fonction a déjà prévenu l'autre téléphone */
+    notifs.tu([...neufs.map((s) => 's' + s.id), ...airs.map((a) => 'a' + a.id)]);
+    if (neufs.length) { accueille([...neufs, ...sujets]); garder(); }
+    if (airs.length) { attentions.push(...airs); attentions.sort((a, b) => a.id - b.id); gardeAtt(); ensemble.montre(); }
+    if (document.hidden || !scene.firstChild) return; const s = neufs.find((x) => x.par === moi), a = airs.find((x) => x.de === moi);
+    if (s) annonce(s); else if (a) mot({ mot: `Sur le frigo, pour ${GENS[autreQue(moi)][0]}` }); else if (deja) annonce({ ...deja, deja: 1 }); };
+  const passe = async () => { if (!db || cnx || ESSAI || !regl.moi || !partage.pret()) return; if (occupe) { encore = true; return; } occupe = true;
+    /* le numéro du sujet = l'heure de l'envoi, plus une part propre à sa ligne : deux liens arrivés ensemble restent deux */
+    try { const { data, error } = await db.from('Liste').select('id,subtitle').gte('id', SEUIL).order('id').limit(80); if (error) throw 0;
+      const tous = (data ?? []).map((r) => { try { const x = JSON.parse(r.subtitle); return x?.genre === GENRE && r.id >= SEUIL ? { r: r.id, pris: !!x.pris, l: x.lien && { ...x.lien, t: x.lien.t + r.id % 1000 } } : null; } catch { return null; } }).filter(Boolean), tard = (x) => !x.pris && bon(x.l) && x.l.de !== enBas() && Date.now() - x.l.t < RECUL, l = tous.filter((x) => !tard(x)), neufs = l.filter((x) => !x.pris && bon(x.l)).map((x) => x.l).sort((a, b) => a.t - b.t);
+      clearTimeout(guet); if (l.length < tous.length) guet = setTimeout(passe, RECUL);
+      if (ESSAI) throw 0; if (neufs.length) range4(neufs);
+      /* rangé ici d'abord ; la ligne est ensuite vidée, puis effacée. Si l'effacement est refusé, « pris » empêche de la ranger deux fois */
+      for (const x of l) { if (!x.pris) await db.from('Liste').upsert({ id: x.r, data: false, subtitle: JSON.stringify({ genre: GENRE, pris: 1 }) }); await db.from('Liste').delete().eq('id', x.r); }
+    } catch {} occupe = false; if (encore) { encore = false; passe(); } };
+  return { passe, prepare, adresse, etat: () => etat, SEUIL };
+})();
 
 /* ---------- Un message devient un sujet ---------- */
 const DEVINE = [['chitchat', /\b(raconte|te dire|te parler|ton avis|tu penses quoi|devine quoi|debat)\b/], ['films', /\b(film|serie|episode|saison|cine|cinema|netflix|canal|acteur|realisateur)s?\b/], ['voyages', /\b(week-?end|voyage|train|vol|avion|valise|hotel|road ?trip|partir|visiter)s?\b/], ['cuisine', /\b(recette|resto|restaurant|plat|cuisiner|manger|dessert|brunch|four)s?\b/], ['todo', /\b(acheter|reserver|imprimer|appeler|penser a|faut qu|n'oublie|oublie pas|rendez-vous)\b/]];
@@ -2077,7 +2199,7 @@ const colle = (x) => { if (lienSeul(x)) return colleLien(x); const s = brouillon
 const ferme = () => { if (anime) return; posePhrase(); if (brouillon) range('liste-brouillon', null); if (!brouillon) { const s = courant(); if (s && !s.text.trim()) s.text = 'Sans titre'; } ouvert = brouillon = duo = null; sur = 0; garder(); dessine(true); };
 const feuillette = (n) => { if (!duo || anime) return; posePhrase(); const i = (duo.indexOf(ouvert) + n + duo.length) % duo.length; ouvert = duo[i]; dessine(true); if (!calme()) joue($('#objet'), [{ transform: `translateX(${n * 60}px) rotate(${n * 3}deg)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 240, easing: 'ease-out', fill: 'none' }); };
 const ACTIONS = {
-  ...ACTIONS_TABLE, ...ACTIONS_ESSAI, ...ACTIONS_FRIGO, ...ACTIONS_ENVIES, ...VISITES, ...ACTIONS_PORTE, ...ACTIONS_COURRIER, notifoui: () => notifs.active(),
+  ...ACTIONS_TABLE, ...ACTIONS_ESSAI, ...ACTIONS_FRIGO, ...ACTIONS_ENVIES, ...VISITES, ...ACTIONS_PORTE, ...ACTIONS_AIR, ...ACTIONS_COURRIER, notifoui: () => notifs.active(),
   cherche: () => { cherche = cherche === null ? '' : null; aimes = ''; mot(null); dessine(); $('#cherche')?.focus(); },
   autre: () => { const xs = reste().filter((s) => s.id !== tirage); if (xs.length) tirage = xs[Math.floor(Math.random() * xs.length)].id; mot(null); dessine(); },
   fait: () => !anime && faitListe(tirage, $('.grand')),
